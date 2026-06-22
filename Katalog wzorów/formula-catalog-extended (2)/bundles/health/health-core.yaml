@@ -1,0 +1,274 @@
+format_version: 1
+catalog_version: 1.4.0
+min_engine_version: 0.2.0
+namespace: health
+bundle_version: 1.4.0
+bundle_name_pl: Zdrowie i trening
+priority: 50
+description_pl: 'Proste wzory zdrowotne i treningowe: BMR, TDEE, strefy tętna, WHR,
+  tkanka tłuszczowa.'
+formulas:
+- id: health.bmr.mifflin_male
+  name_pl: 'BMR (Mifflin-St Jeor, mężczyzna): kcal/d = 10*kg + 6.25*cm - 5*age + 5'
+  category: health
+  tier: specialist
+  kind: calculator
+  tags:
+  - nutrition
+  - bmr
+  forms:
+    bmr: 10*kg + 6.25*cm - 5*age + 5
+  variables:
+    bmr:
+      kind: energy
+      unit: kcal/day
+    kg:
+      kind: mass
+      unit: kg
+      min: 0.1
+    cm:
+      kind: length
+      unit: cm
+      min: 1
+    age:
+      kind: years
+      unit: y
+      min: 1
+  tests:
+  - solve: bmr
+    input:
+      kg: 80
+      cm: 180
+      age: 37
+    expect:
+      bmr: 1745.0
+    tolerance: 1.0e-09
+- id: health.bmr.mifflin_female
+  name_pl: 'BMR (Mifflin-St Jeor, kobieta): kcal/d = 10*kg + 6.25*cm - 5*age - 161'
+  category: health
+  tier: specialist
+  kind: calculator
+  tags:
+  - nutrition
+  - bmr
+  forms:
+    bmr: 10*kg + 6.25*cm - 5*age - 161
+  variables:
+    bmr:
+      kind: energy
+      unit: kcal/day
+    kg:
+      kind: mass
+      unit: kg
+      min: 0.1
+    cm:
+      kind: length
+      unit: cm
+      min: 1
+    age:
+      kind: years
+      unit: y
+      min: 1
+  tests:
+  - solve: bmr
+    input:
+      kg: 65
+      cm: 165
+      age: 30
+    expect:
+      bmr: 1370.25
+    tolerance: 1.0e-09
+- id: health.tdee
+  name_pl: 'TDEE: kcal/d = BMR * activity'
+  category: health
+  tier: specialist
+  kind: calculator
+  tags:
+  - nutrition
+  - tdee
+  forms:
+    tdee: bmr*activity
+  variables:
+    tdee:
+      kind: energy
+      unit: kcal/day
+    bmr:
+      kind: energy
+      unit: kcal/day
+      min: 0
+    activity:
+      kind: ratio
+      unit: '1'
+      min: 1.0
+      max: 3.0
+  tests:
+  - solve: tdee
+    input:
+      bmr: 1800
+      activity: 1.55
+    expect:
+      tdee: 2790
+    tolerance: 1.0e-09
+- id: health.hr.max_simple
+  name_pl: 'Tętno maksymalne (upro.): HRmax = 220 - age'
+  category: health
+  tier: specialist
+  kind: calculator
+  tags:
+  - training
+  - heart_rate
+  forms:
+    hrmax: 220-age
+  variables:
+    hrmax:
+      kind: rate
+      unit: bpm
+    age:
+      kind: years
+      unit: y
+      min: 1
+  tests:
+  - solve: hrmax
+    input:
+      age: 40
+    expect:
+      hrmax: 180
+    tolerance: 1.0e-09
+- id: health.hr.zone
+  name_pl: 'Strefa tętna: HR = HRmax * intensity'
+  category: health
+  tier: specialist
+  kind: calculator
+  tags:
+  - training
+  - heart_rate
+  forms:
+    hr: hrmax*intensity
+  variables:
+    hr:
+      kind: rate
+      unit: bpm
+    hrmax:
+      kind: rate
+      unit: bpm
+      min: 1
+    intensity:
+      kind: ratio
+      unit: '1'
+      min: 0
+      max: 1
+  tests:
+  - solve: hr
+    input:
+      hrmax: 180
+      intensity: 0.7
+    expect:
+      hr: 126
+    tolerance: 1.0e-09
+- id: health.whr
+  name_pl: 'WHR (waist/hip): whr = waist / hip'
+  category: health
+  tier: specialist
+  kind: calculator
+  tags:
+  - metrics
+  - anthropometry
+  forms:
+    whr: waist/hip
+  variables:
+    whr:
+      kind: ratio
+      unit: '1'
+    waist:
+      kind: length
+      unit: cm
+      min: 0.1
+    hip:
+      kind: length
+      unit: cm
+      min: 0.1
+  tests:
+  - solve: whr
+    input:
+      waist: 80
+      hip: 100
+    expect:
+      whr: 0.8
+    tolerance: 1.0e-09
+- id: health.bodyfat.us_navy_male
+  name_pl: 'Tkanka tłuszczowa (US Navy, mężczyzna): % = 86.010*log10(waist-neck) -
+    70.041*log10(height) + 36.76'
+  category: health
+  tier: specialist
+  kind: calculator
+  tags:
+  - metrics
+  - bodyfat
+  forms:
+    bf: 86.010*log10(waist-neck) - 70.041*log10(height) + 36.76
+  variables:
+    bf:
+      kind: percent
+      unit: '%'
+    waist:
+      kind: length
+      unit: cm
+      min: 0.1
+    neck:
+      kind: length
+      unit: cm
+      min: 0.1
+    height:
+      kind: length
+      unit: cm
+      min: 0.1
+  tests:
+  - solve: bf
+    input:
+      waist: 90
+      neck: 40
+      height: 180
+    expect:
+      bf: 24.92686854300033
+    tolerance: 1.0e-06
+- id: health.bodyfat.us_navy_female
+  name_pl: 'Tkanka tłuszczowa (US Navy, kobieta): % = 163.205*log10(waist+hip-neck)
+    - 97.684*log10(height) - 78.387'
+  category: health
+  tier: specialist
+  kind: calculator
+  tags:
+  - metrics
+  - bodyfat
+  forms:
+    bf: 163.205*log10(waist+hip-neck) - 97.684*log10(height) - 78.387
+  variables:
+    bf:
+      kind: percent
+      unit: '%'
+    waist:
+      kind: length
+      unit: cm
+      min: 0.1
+    hip:
+      kind: length
+      unit: cm
+      min: 0.1
+    neck:
+      kind: length
+      unit: cm
+      min: 0.1
+    height:
+      kind: length
+      unit: cm
+      min: 0.1
+  tests:
+  - solve: bf
+    input:
+      waist: 70
+      hip: 95
+      neck: 35
+      height: 165
+    expect:
+      bf: 50.00642320664616
+    tolerance: 1.0e-06

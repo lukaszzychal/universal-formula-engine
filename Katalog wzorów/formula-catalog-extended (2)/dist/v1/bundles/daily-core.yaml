@@ -1,0 +1,771 @@
+format_version: 1
+catalog_version: 1.4.0
+min_engine_version: 0.2.0
+namespace: daily
+bundle_version: 1.4.0
+bundle_name_pl: Codzienne przeliczniki i kalkulatory
+priority: 10
+description_pl: Proste przeliczniki i kalkulatory do codziennego użytku (zakupy, kuchnia,
+  dom, samochód).
+formulas:
+- id: daily.percent.of
+  name_pl: 'Procent z liczby: y = x * p/100'
+  category: daily
+  tier: daily
+  tags:
+  - shopping
+  - percent
+  forms:
+    y: x*(p/100)
+  variables:
+    y:
+      kind: value
+      unit: '1'
+    x:
+      kind: value
+      unit: '1'
+    p:
+      kind: percent
+      unit: '1'
+      min: 0
+      max: 100
+  tests:
+  - solve: y
+    input:
+      x: 200
+      p: 15
+    expect:
+      y: 30
+    tolerance: 1.0e-09
+  kind: calculator
+- id: daily.percent.change
+  name_pl: 'Zmiana procentowa: delta% = (new-old)/old * 100'
+  category: daily
+  tier: daily
+  tags:
+  - shopping
+  - percent
+  forms:
+    pct: (new-old)/old*100
+  variables:
+    pct:
+      kind: percent
+      unit: '1'
+    old:
+      kind: value
+      unit: '1'
+    new:
+      kind: value
+      unit: '1'
+  tests:
+  - solve: pct
+    input:
+      old: 100
+      new: 110
+    expect:
+      pct: 10
+    tolerance: 1.0e-09
+  kind: calculator
+- id: daily.discount.final_price
+  name_pl: 'Cena po rabacie: price = base * (1 - p/100)'
+  category: daily
+  tier: daily
+  tags:
+  - shopping
+  - discount
+  forms:
+    price: base*(1-p/100)
+  variables:
+    price:
+      kind: money
+      unit: PLN
+    base:
+      kind: money
+      unit: PLN
+      min: 0
+    p:
+      kind: percent
+      unit: '1'
+      min: 0
+      max: 100
+  tests:
+  - solve: price
+    input:
+      base: 100
+      p: 20
+    expect:
+      price: 80
+    tolerance: 1.0e-09
+  kind: calculator
+- id: daily.discount.required_percent
+  name_pl: 'Jaki rabat da cenę docelową: p = (1 - target/base)*100'
+  category: daily
+  tier: daily
+  tags:
+  - shopping
+  - discount
+  forms:
+    p: (1 - target/base)*100
+  variables:
+    p:
+      kind: percent
+      unit: '1'
+    base:
+      kind: money
+      unit: PLN
+      min: 1.0e-06
+    target:
+      kind: money
+      unit: PLN
+      min: 0
+  tests:
+  - solve: p
+    input:
+      base: 200
+      target: 150
+    expect:
+      p: 25
+    tolerance: 1.0e-09
+  kind: calculator
+- id: daily.vat.net_to_gross
+  name_pl: 'VAT: brutto = netto * (1 + vat/100)'
+  category: daily
+  tier: daily
+  tags:
+  - finance
+  - tax
+  forms:
+    gross: net*(1+vat/100)
+  variables:
+    gross:
+      kind: money
+      unit: PLN
+    net:
+      kind: money
+      unit: PLN
+      min: 0
+    vat:
+      kind: percent
+      unit: '1'
+      min: 0
+      max: 100
+  tests:
+  - solve: gross
+    input:
+      net: 100
+      vat: 23
+    expect:
+      gross: 123
+    tolerance: 1.0e-09
+  kind: calculator
+- id: daily.vat.gross_to_net
+  name_pl: 'VAT: netto = brutto / (1 + vat/100)'
+  category: daily
+  tier: daily
+  tags:
+  - finance
+  - tax
+  forms:
+    net: gross/(1+vat/100)
+  variables:
+    net:
+      kind: money
+      unit: PLN
+    gross:
+      kind: money
+      unit: PLN
+      min: 0
+    vat:
+      kind: percent
+      unit: '1'
+      min: 0
+      max: 100
+  tests:
+  - solve: net
+    input:
+      gross: 123
+      vat: 23
+    expect:
+      net: 100
+    tolerance: 1.0e-09
+  kind: calculator
+- id: daily.tip.amount
+  name_pl: 'Napiwek: tip = bill * p/100'
+  category: daily
+  tier: daily
+  tags:
+  - finance
+  - daily
+  - tip
+  forms:
+    tip: bill*(p/100)
+  variables:
+    tip:
+      kind: money
+      unit: PLN
+    bill:
+      kind: money
+      unit: PLN
+      min: 0
+    p:
+      kind: percent
+      unit: '1'
+      min: 0
+      max: 100
+  tests:
+  - solve: tip
+    input:
+      bill: 200
+      p: 10
+    expect:
+      tip: 20
+    tolerance: 1.0e-09
+  kind: calculator
+- id: daily.split.bill_equal
+  name_pl: 'Podział rachunku po równo: per_person = total/n'
+  category: daily
+  tier: daily
+  tags:
+  - finance
+  - daily
+  - split
+  forms:
+    per: total/n
+  variables:
+    per:
+      kind: money
+      unit: PLN
+    total:
+      kind: money
+      unit: PLN
+      min: 0
+    n:
+      kind: count
+      unit: '1'
+      min: 1
+  tests:
+  - solve: per
+    input:
+      total: 180
+      n: 3
+    expect:
+      per: 60
+    tolerance: 1.0e-09
+  kind: calculator
+- id: daily.cooking.scale_recipe
+  name_pl: 'Skalowanie przepisu: new = old * factor'
+  category: daily
+  tier: daily
+  tags:
+  - cooking
+  - home
+  forms:
+    new: old*factor
+  variables:
+    new:
+      kind: value
+      unit: '1'
+    old:
+      kind: value
+      unit: '1'
+      min: 0
+    factor:
+      kind: ratio
+      unit: '1'
+      min: 0
+  tests:
+  - solve: new
+    input:
+      old: 300
+      factor: 1.5
+    expect:
+      new: 450
+    tolerance: 1.0e-09
+  kind: calculator
+- id: daily.energy.kwh_cost
+  name_pl: 'Koszt energii: cost = kWh * price_per_kWh'
+  category: daily
+  tier: daily
+  tags:
+  - home
+  - energy
+  forms:
+    cost: kwh*price
+  variables:
+    cost:
+      kind: money
+      unit: PLN
+    kwh:
+      kind: energy
+      unit: kWh
+      min: 0
+    price:
+      kind: money_per_kwh
+      unit: PLN/kWh
+      min: 0
+  tests:
+  - solve: cost
+    input:
+      kwh: 10
+      price: 1.2
+    expect:
+      cost: 12
+    tolerance: 1.0e-09
+  kind: calculator
+- id: daily.energy.device_kwh
+  name_pl: 'Zużycie urządzenia: kWh = (W/1000) * hours'
+  category: daily
+  tier: daily
+  tags:
+  - home
+  - energy
+  forms:
+    kwh: (W/1000)*h
+  variables:
+    kwh:
+      kind: energy
+      unit: kWh
+    W:
+      kind: power
+      unit: W
+      min: 0
+    h:
+      kind: time_hours
+      unit: h
+      min: 0
+  tests:
+  - solve: kwh
+    input:
+      W: 2000
+      h: 1.5
+    expect:
+      kwh: 3.0
+    tolerance: 1.0e-09
+  kind: calculator
+- id: daily.water.flow_volume
+  name_pl: 'Objętość z przepływu: V = flow_lpm * minutes'
+  category: daily
+  tier: daily
+  tags:
+  - home
+  - water
+  forms:
+    L: flow*min
+  variables:
+    L:
+      kind: volume
+      unit: L
+    flow:
+      kind: flow
+      unit: L/min
+      min: 0
+    min:
+      kind: time_minutes
+      unit: min
+      min: 0
+  tests:
+  - solve: L
+    input:
+      flow: 8
+      min: 10
+    expect:
+      L: 80
+    tolerance: 1.0e-09
+  kind: calculator
+- id: daily.car.fuel_consumption_l_per_100km
+  name_pl: 'Spalanie: L/100km = (liters / km) * 100'
+  category: daily
+  tier: daily
+  tags:
+  - car
+  - travel
+  forms:
+    l100: (L/km)*100
+  variables:
+    l100:
+      kind: value
+      unit: L/100km
+    L:
+      kind: volume
+      unit: L
+      min: 0
+    km:
+      kind: length
+      unit: km
+      min: 1.0e-06
+  tests:
+  - solve: l100
+    input:
+      L: 6
+      km: 100
+    expect:
+      l100: 6
+    tolerance: 1.0e-09
+  kind: calculator
+- id: daily.car.fuel_cost_trip
+  name_pl: 'Koszt paliwa na trasę: cost = (km * l100/100) * price_per_L'
+  category: daily
+  tier: daily
+  tags:
+  - car
+  - travel
+  forms:
+    cost: (km*l100/100)*price
+  variables:
+    cost:
+      kind: money
+      unit: PLN
+    km:
+      kind: length
+      unit: km
+      min: 0
+    l100:
+      kind: value
+      unit: L/100km
+      min: 0
+    price:
+      kind: money_per_l
+      unit: PLN/L
+      min: 0
+  tests:
+  - solve: cost
+    input:
+      km: 200
+      l100: 6
+      price: 6.5
+    expect:
+      cost: 78.0
+    tolerance: 1.0e-09
+  kind: calculator
+- id: daily.travel.time_from_distance_speed
+  name_pl: 'Czas podróży: t_h = distance_km / speed_kmh'
+  category: daily
+  tier: daily
+  tags:
+  - travel
+  - daily
+  forms:
+    t_h: d/v
+  variables:
+    t_h:
+      kind: time_hours
+      unit: h
+    d:
+      kind: length
+      unit: km
+      min: 0
+    v:
+      kind: speed
+      unit: km/h
+      min: 1.0e-06
+  tests:
+  - solve: t_h
+    input:
+      d: 150
+      v: 75
+    expect:
+      t_h: 2.0
+    tolerance: 1.0e-09
+  kind: calculator
+- id: daily.home.paint_needed_liters
+  name_pl: 'Farba: litry = (area_m2 * coats) / coverage_m2_per_L'
+  category: daily
+  tier: daily
+  tags:
+  - home
+  - construction
+  forms:
+    L: (A*coats)/cov
+  variables:
+    L:
+      kind: volume
+      unit: L
+    A:
+      kind: area
+      unit: m^2
+      min: 0
+    coats:
+      kind: count
+      unit: '1'
+      min: 1
+    cov:
+      kind: coverage
+      unit: m^2/L
+      min: 1.0e-06
+  tests:
+  - solve: L
+    input:
+      A: 50
+      coats: 2
+      cov: 10
+    expect:
+      L: 10
+    tolerance: 1.0e-09
+  kind: calculator
+- id: daily.home.tiles_needed
+  name_pl: 'Płytki: szt = ceil(area / tile_area)'
+  category: daily
+  tier: daily
+  tags:
+  - home
+  - construction
+  forms:
+    n: ceil(A/a)
+  variables:
+    n:
+      kind: count
+      unit: '1'
+    A:
+      kind: area
+      unit: m^2
+      min: 0
+    a:
+      kind: area
+      unit: m^2
+      min: 1.0e-06
+  tests:
+  - solve: n
+    input:
+      A: 10
+      a: 0.25
+    expect:
+      n: 40
+    tolerance: 1.0e-09
+  kind: calculator
+- id: daily.home.box_volume_liters
+  name_pl: 'Objętość pudełka: L = (a*b*c) * 1000 (m -> L)'
+  category: daily
+  tier: daily
+  tags:
+  - home
+  - geometry
+  forms:
+    L: (a*b*c)*1000
+  variables:
+    L:
+      kind: volume
+      unit: L
+    a:
+      kind: length
+      unit: m
+      min: 0
+    b:
+      kind: length
+      unit: m
+      min: 0
+    c:
+      kind: length
+      unit: m
+      min: 0
+  tests:
+  - solve: L
+    input:
+      a: 0.5
+      b: 0.4
+      c: 0.3
+    expect:
+      L: 60.0
+    tolerance: 1.0e-09
+  kind: calculator
+- id: daily.conv.c_to_f
+  name_pl: 'Konwersja: F = C*9/5 + 32'
+  category: daily
+  tier: daily
+  tags:
+  - convert
+  - temperature
+  forms:
+    F: C*9/5 + 32
+  variables:
+    F:
+      kind: temp
+      unit: °F
+    C:
+      kind: temp
+      unit: °C
+  tests:
+  - solve: F
+    input:
+      C: 0
+    expect:
+      F: 32
+    tolerance: 1.0e-09
+  kind: converter
+- id: daily.conv.f_to_c
+  name_pl: 'Konwersja: C = (F-32)*5/9'
+  category: daily
+  tier: daily
+  tags:
+  - convert
+  - temperature
+  forms:
+    C: (F-32)*5/9
+  variables:
+    C:
+      kind: temp
+      unit: °C
+    F:
+      kind: temp
+      unit: °F
+  tests:
+  - solve: C
+    input:
+      F: 212
+    expect:
+      C: 100
+    tolerance: 1.0e-09
+  kind: converter
+- id: daily.conv.c_to_k
+  name_pl: 'Konwersja: K = C + 273.15'
+  category: daily
+  tier: daily
+  tags:
+  - convert
+  - temperature
+  forms:
+    K: C+273.15
+  variables:
+    K:
+      kind: temp
+      unit: K
+    C:
+      kind: temp
+      unit: °C
+  tests:
+  - solve: K
+    input:
+      C: 0
+    expect:
+      K: 273.15
+    tolerance: 1.0e-09
+  kind: converter
+- id: daily.finance.simple_interest
+  name_pl: 'Odsetki proste: interest = principal * rate/100 * years'
+  category: daily
+  tier: daily
+  tags:
+  - finance
+  - savings
+  forms:
+    interest: P*(r/100)*t
+  variables:
+    interest:
+      kind: money
+      unit: PLN
+    P:
+      kind: money
+      unit: PLN
+      min: 0
+    r:
+      kind: percent
+      unit: '1'
+      min: 0
+    t:
+      kind: time_years
+      unit: y
+      min: 0
+  tests:
+  - solve: interest
+    input:
+      P: 1000
+      r: 5
+      t: 2
+    expect:
+      interest: 100
+    tolerance: 1.0e-09
+  kind: calculator
+- id: daily.finance.final_amount_simple
+  name_pl: 'Kwota końcowa (odsetki proste): A = P + P*r/100*t'
+  category: daily
+  tier: daily
+  tags:
+  - finance
+  - savings
+  forms:
+    A: P + P*(r/100)*t
+  variables:
+    A:
+      kind: money
+      unit: PLN
+    P:
+      kind: money
+      unit: PLN
+      min: 0
+    r:
+      kind: percent
+      unit: '1'
+      min: 0
+    t:
+      kind: time_years
+      unit: y
+      min: 0
+  tests:
+  - solve: A
+    input:
+      P: 1000
+      r: 5
+      t: 2
+    expect:
+      A: 1100
+    tolerance: 1.0e-09
+  kind: calculator
+- id: daily.finance.monthly_savings_goal
+  name_pl: 'Oszczędzanie: miesięcznie = goal / months'
+  category: daily
+  tier: daily
+  tags:
+  - finance
+  - budget
+  forms:
+    per: goal/m
+  variables:
+    per:
+      kind: money
+      unit: PLN
+    goal:
+      kind: money
+      unit: PLN
+      min: 0
+    m:
+      kind: count
+      unit: months
+      min: 1
+  tests:
+  - solve: per
+    input:
+      goal: 1200
+      m: 12
+    expect:
+      per: 100
+    tolerance: 1.0e-09
+  kind: calculator
+- id: daily.health.bmi
+  name_pl: 'BMI: kg/m^2'
+  category: daily
+  tier: daily
+  tags:
+  - health
+  - daily
+  forms:
+    bmi: kg/(m^2)
+  variables:
+    bmi:
+      kind: value
+      unit: '1'
+    kg:
+      kind: mass
+      unit: kg
+      min: 1.0e-06
+    m:
+      kind: length
+      unit: m
+      min: 1.0e-06
+  tests:
+  - solve: bmi
+    input:
+      kg: 80
+      m: 1.8
+    expect:
+      bmi: 24.691358024691358
+    tolerance: 1.0e-09
+  kind: calculator

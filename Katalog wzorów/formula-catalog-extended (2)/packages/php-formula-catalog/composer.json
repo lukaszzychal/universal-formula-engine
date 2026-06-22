@@ -1,0 +1,14 @@
+{
+  "name": "formula-catalog/core",
+  "description": "Katalog wzorów (tier: daily/specialist, kind: converter/calculator).",
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "FormulaCatalog\\": "src/"
+    }
+  }
+}

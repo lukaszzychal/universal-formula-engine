@@ -1,0 +1,8 @@
+{
+  "latest_major": "v1",
+  "latest_catalog_version": "1.4.0",
+  "stable": {
+    "major": "v1",
+    "catalog_version": "1.4.0"
+  }
+}

@@ -1,0 +1,234 @@
+format_version: 1
+catalog_version: 1.4.0
+min_engine_version: 0.2.0
+namespace: stats
+bundle_version: 1.4.0
+bundle_name_pl: Statystyka i analiza danych
+priority: 70
+description_pl: Średnie, wariancja, odchylenie, z-score, CI 95%, regresja (podstawy).
+formulas:
+- id: stats.mean
+  name_pl: 'Średnia arytmetyczna: mean = sum/n (dla 2 liczb)'
+  category: stats
+  tier: specialist
+  kind: calculator
+  tags:
+  - basics
+  - mean
+  forms:
+    mean: (x1+x2)/2
+  variables:
+    mean:
+      kind: value
+      unit: '1'
+    x1:
+      kind: value
+      unit: '1'
+    x2:
+      kind: value
+      unit: '1'
+  tests:
+  - solve: mean
+    input:
+      x1: 2
+      x2: 4
+    expect:
+      mean: 3
+    tolerance: 1.0e-09
+- id: stats.variance_population_2
+  name_pl: 'Wariancja populacyjna (2 wartości): var = ((x1-mean)^2+(x2-mean)^2)/2'
+  category: stats
+  tier: specialist
+  kind: calculator
+  tags:
+  - basics
+  - variance
+  forms:
+    var: ((x1-mean)^2 + (x2-mean)^2)/2
+    mean: (x1+x2)/2
+  variables:
+    var:
+      kind: value
+      unit: '1'
+    x1:
+      kind: value
+      unit: '1'
+    x2:
+      kind: value
+      unit: '1'
+    mean:
+      kind: value
+      unit: '1'
+  tests:
+  - solve: var
+    input:
+      x1: 2
+      x2: 4
+    expect:
+      var: 1
+    tolerance: 1.0e-09
+- id: stats.stddev_population_2
+  name_pl: 'Odchylenie standardowe populacyjne (2 wartości): sd = sqrt(var)'
+  category: stats
+  tier: specialist
+  kind: calculator
+  tags:
+  - basics
+  - stddev
+  forms:
+    sd: sqrt(var)
+    var: ((x1-mean)^2 + (x2-mean)^2)/2
+    mean: (x1+x2)/2
+  variables:
+    sd:
+      kind: value
+      unit: '1'
+    x1:
+      kind: value
+      unit: '1'
+    x2:
+      kind: value
+      unit: '1'
+    var:
+      kind: value
+      unit: '1'
+    mean:
+      kind: value
+      unit: '1'
+  tests:
+  - solve: sd
+    input:
+      x1: 2
+      x2: 4
+    expect:
+      sd: 1
+    tolerance: 1.0e-09
+- id: stats.z_score
+  name_pl: 'Z-score: z = (x - mean) / sd'
+  category: stats
+  tier: specialist
+  kind: calculator
+  tags:
+  - basics
+  - zscore
+  forms:
+    z: (x-mean)/sd
+  variables:
+    z:
+      kind: value
+      unit: '1'
+    x:
+      kind: value
+      unit: '1'
+    mean:
+      kind: value
+      unit: '1'
+    sd:
+      kind: value
+      unit: '1'
+      min: 1.0e-06
+  tests:
+  - solve: z
+    input:
+      x: 110
+      mean: 100
+      sd: 10
+    expect:
+      z: 1
+    tolerance: 1.0e-09
+- id: stats.ci95_mean_known_sigma
+  name_pl: 'Przedział ufności 95% (sigma znane): half = 1.96*sigma/sqrt(n)'
+  category: stats
+  tier: specialist
+  kind: calculator
+  tags:
+  - ci
+  - approx
+  forms:
+    half: 1.96*sigma/sqrt(n)
+  variables:
+    half:
+      kind: value
+      unit: '1'
+    sigma:
+      kind: value
+      unit: '1'
+      min: 0
+    n:
+      kind: count
+      unit: '1'
+      min: 1
+  tests:
+  - solve: half
+    input:
+      sigma: 10
+      n: 100
+    expect:
+      half: 1.96
+    tolerance: 1.0e-09
+- id: stats.linear_regression_slope_2
+  name_pl: 'Regresja liniowa (2 punkty): slope = (y2-y1)/(x2-x1)'
+  category: stats
+  tier: specialist
+  kind: calculator
+  tags:
+  - regression
+  - basics
+  forms:
+    m: (y2-y1)/(x2-x1)
+  variables:
+    m:
+      kind: value
+      unit: '1'
+    x1:
+      kind: value
+      unit: '1'
+    y1:
+      kind: value
+      unit: '1'
+    x2:
+      kind: value
+      unit: '1'
+    y2:
+      kind: value
+      unit: '1'
+  tests:
+  - solve: m
+    input:
+      x1: 0
+      y1: 0
+      x2: 2
+      y2: 4
+    expect:
+      m: 2
+    tolerance: 1.0e-09
+- id: stats.error_propagation_sum
+  name_pl: 'Propagacja błędu (suma): sigma = sqrt(s1^2 + s2^2)'
+  category: stats
+  tier: specialist
+  kind: calculator
+  tags:
+  - errors
+  - measurement
+  forms:
+    s: sqrt(s1^2 + s2^2)
+  variables:
+    s:
+      kind: value
+      unit: '1'
+    s1:
+      kind: value
+      unit: '1'
+      min: 0
+    s2:
+      kind: value
+      unit: '1'
+      min: 0
+  tests:
+  - solve: s
+    input:
+      s1: 3
+      s2: 4
+    expect:
+      s: 5
+    tolerance: 1.0e-09

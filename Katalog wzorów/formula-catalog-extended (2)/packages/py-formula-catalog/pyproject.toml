@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "formula-catalog"
+version = "1.4.0"
+description = "Katalog wzorów (tier: daily/specialist, kind: converter/calculator)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+
+[tool.setuptools.package-data]
+"formula_catalog" = ["data/*.json"]

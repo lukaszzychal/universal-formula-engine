@@ -1,0 +1,20 @@
+{
+  "name": "@formula-catalog/core",
+  "version": "1.4.0",
+  "description": "Katalog wzorów (tier: daily/specialist, kind: converter/calculator).",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node dist/selftest.js"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  },
+  "license": "MIT"
+}

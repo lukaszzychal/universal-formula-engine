@@ -1,0 +1,346 @@
+format_version: 1
+catalog_version: 1.4.0
+min_engine_version: 0.2.0
+namespace: it
+bundle_version: 1.4.0
+bundle_name_pl: 'IT: sieci, dane, wydajność'
+priority: 40
+description_pl: 'Podstawowe wzory dla IT: transfer, przepustowość, jednostki danych,
+  dB.'
+formulas:
+- id: it.data.bytes_from_bits
+  name_pl: 'Bajty z bitów: bytes = bits / 8'
+  category: it
+  tier: specialist
+  kind: calculator
+  tags:
+  - data
+  - basics
+  forms:
+    bytes: bits/8
+  variables:
+    bytes:
+      kind: data
+      unit: B
+    bits:
+      kind: data
+      unit: bit
+      min: 0
+  tests:
+  - solve: bytes
+    input:
+      bits: 80
+    expect:
+      bytes: 10
+    tolerance: 1.0e-09
+- id: it.data.mib_to_mb
+  name_pl: 'MiB -> MB: MB = MiB * 1.048576'
+  category: it
+  tier: specialist
+  kind: calculator
+  tags:
+  - data
+  - units
+  forms:
+    MB: MiB*1.048576
+  variables:
+    MB:
+      kind: data
+      unit: MB
+    MiB:
+      kind: data
+      unit: MiB
+      min: 0
+  tests:
+  - solve: MB
+    input:
+      MiB: 100
+    expect:
+      MB: 104.8576
+    tolerance: 1.0e-09
+- id: it.bandwidth.transfer_time
+  name_pl: 'Czas transferu: time_s = (size_bits) / (bandwidth_bps)'
+  category: it
+  tier: specialist
+  kind: calculator
+  tags:
+  - network
+  - bandwidth
+  forms:
+    t: bits/bps
+  variables:
+    t:
+      kind: time
+      unit: s
+    bits:
+      kind: data
+      unit: bit
+      min: 0
+    bps:
+      kind: rate
+      unit: bit/s
+      min: 1.0e-06
+  tests:
+  - solve: t
+    input:
+      bits: 1000000
+      bps: 1000000
+    expect:
+      t: 1.0
+    tolerance: 1.0e-09
+- id: it.bandwidth.throughput_from_size_time
+  name_pl: 'Przepustowość: bps = bits / time_s'
+  category: it
+  tier: specialist
+  kind: calculator
+  tags:
+  - network
+  - bandwidth
+  forms:
+    bps: bits/t
+  variables:
+    bps:
+      kind: rate
+      unit: bit/s
+    bits:
+      kind: data
+      unit: bit
+      min: 0
+    t:
+      kind: time
+      unit: s
+      min: 1.0e-06
+  tests:
+  - solve: bps
+    input:
+      bits: 2000000
+      t: 2
+    expect:
+      bps: 1000000
+    tolerance: 1.0e-09
+- id: it.network.latency_rtt_half
+  name_pl: 'Oszacowanie 1-way z RTT: one_way ≈ rtt/2'
+  category: it
+  tier: specialist
+  kind: calculator
+  tags:
+  - network
+  - latency
+  forms:
+    one: rtt/2
+  variables:
+    one:
+      kind: time
+      unit: ms
+    rtt:
+      kind: time
+      unit: ms
+      min: 0
+  tests:
+  - solve: one
+    input:
+      rtt: 20
+    expect:
+      one: 10
+    tolerance: 1.0e-09
+- id: it.requests.rps
+  name_pl: 'RPS: rps = requests / seconds'
+  category: it
+  tier: specialist
+  kind: calculator
+  tags:
+  - perf
+  - backend
+  forms:
+    rps: req/t
+  variables:
+    rps:
+      kind: rate
+      unit: 1/s
+    req:
+      kind: count
+      unit: '1'
+      min: 0
+    t:
+      kind: time
+      unit: s
+      min: 1.0e-06
+  tests:
+  - solve: rps
+    input:
+      req: 1000
+      t: 10
+    expect:
+      rps: 100
+    tolerance: 1.0e-09
+- id: it.perf.p95_from_histogram_linear
+  name_pl: 'Percentyl (aproksymacja liniowa): p = min + (max-min)*q (q w [0,1])'
+  category: it
+  tier: specialist
+  kind: calculator
+  tags:
+  - perf
+  - stats
+  - approx
+  forms:
+    p: min + (max-min)*q
+  variables:
+    p:
+      kind: time
+      unit: ms
+    min:
+      kind: time
+      unit: ms
+    max:
+      kind: time
+      unit: ms
+    q:
+      kind: ratio
+      unit: '1'
+      min: 0
+      max: 1
+  tests:
+  - solve: p
+    input:
+      min: 10
+      max: 110
+      q: 0.95
+    expect:
+      p: 105
+    tolerance: 1.0e-09
+- id: it.storage.raid1_usable
+  name_pl: 'RAID1: użyteczna pojemność = min(disk_i)'
+  category: it
+  tier: specialist
+  kind: calculator
+  tags:
+  - storage
+  - raid
+  - note
+  forms:
+    usable: mincap
+  variables:
+    usable:
+      kind: data
+      unit: TB
+    mincap:
+      kind: data
+      unit: TB
+      min: 0
+  tests:
+  - solve: usable
+    input:
+      mincap: 4
+    expect:
+      usable: 4
+    tolerance: 1.0e-09
+- id: it.backup.retention_gfs_simple
+  name_pl: 'Retencja backupów (upro.): total = daily*D + weekly*W + monthly*M'
+  category: it
+  tier: specialist
+  kind: calculator
+  tags:
+  - ops
+  - backup
+  forms:
+    total: daily*D + weekly*W + monthly*M
+  variables:
+    total:
+      kind: count
+      unit: '1'
+    daily:
+      kind: count
+      unit: '1'
+      min: 0
+    weekly:
+      kind: count
+      unit: '1'
+      min: 0
+    monthly:
+      kind: count
+      unit: '1'
+      min: 0
+    D:
+      kind: count
+      unit: '1'
+      min: 0
+    W:
+      kind: count
+      unit: '1'
+      min: 0
+    M:
+      kind: count
+      unit: '1'
+      min: 0
+  tests:
+  - solve: total
+    input:
+      daily: 1
+      weekly: 1
+      monthly: 1
+      D: 7
+      W: 4
+      M: 12
+    expect:
+      total: 23
+    tolerance: 1.0e-09
+- id: it.signal.db_from_ratio_power
+  name_pl: 'dB (moc): dB = 10 * log10(P2/P1)'
+  category: it
+  tier: specialist
+  kind: calculator
+  tags:
+  - signal
+  - db
+  forms:
+    db: 10*log10(P2/P1)
+  variables:
+    db:
+      kind: db
+      unit: dB
+    P1:
+      kind: power
+      unit: W
+      min: 1.0e-12
+    P2:
+      kind: power
+      unit: W
+      min: 1.0e-12
+  tests:
+  - solve: db
+    input:
+      P1: 1
+      P2: 10
+    expect:
+      db: 10
+    tolerance: 1.0e-09
+- id: it.signal.db_from_ratio_voltage
+  name_pl: 'dB (napięcie): dB = 20 * log10(V2/V1)'
+  category: it
+  tier: specialist
+  kind: calculator
+  tags:
+  - signal
+  - db
+  forms:
+    db: 20*log10(V2/V1)
+  variables:
+    db:
+      kind: db
+      unit: dB
+    V1:
+      kind: voltage
+      unit: V
+      min: 1.0e-12
+    V2:
+      kind: voltage
+      unit: V
+      min: 1.0e-12
+  tests:
+  - solve: db
+    input:
+      V1: 1
+      V2: 10
+    expect:
+      db: 20
+    tolerance: 1.0e-09

@@ -1,0 +1,553 @@
+format_version: 1
+catalog_version: 1.4.0
+min_engine_version: 0.2.0
+namespace: electricity
+bundle_version: 1.4.0
+bundle_name_pl: Elektryka i elektrotechnika
+priority: 30
+description_pl: 'Wzory elektryczne: prawo Ohma, moc AC/DC, RC, dzielniki, 3-fazy.'
+formulas:
+- id: electricity.ohms_law.v
+  name_pl: 'Prawo Ohma: V = I * R'
+  category: electricity
+  tier: specialist
+  kind: calculator
+  tags:
+  - dc
+  - circuits
+  - basics
+  forms:
+    V: I*R
+  variables:
+    V:
+      kind: voltage
+      unit: V
+    I:
+      kind: current
+      unit: A
+    R:
+      kind: resistance
+      unit: ohm
+      min: 0
+  tests:
+  - solve: V
+    input:
+      I: 2
+      R: 10
+    expect:
+      V: 20
+    tolerance: 1.0e-09
+- id: electricity.ohms_law.i
+  name_pl: 'Prawo Ohma: I = V / R'
+  category: electricity
+  tier: specialist
+  kind: calculator
+  tags:
+  - dc
+  - circuits
+  - basics
+  forms:
+    I: V/R
+  variables:
+    I:
+      kind: current
+      unit: A
+    V:
+      kind: voltage
+      unit: V
+    R:
+      kind: resistance
+      unit: ohm
+      min: 1.0e-06
+  tests:
+  - solve: I
+    input:
+      V: 12
+      R: 6
+    expect:
+      I: 2
+    tolerance: 1.0e-09
+- id: electricity.ohms_law.r
+  name_pl: 'Prawo Ohma: R = V / I'
+  category: electricity
+  tier: specialist
+  kind: calculator
+  tags:
+  - dc
+  - circuits
+  - basics
+  forms:
+    R: V/I
+  variables:
+    R:
+      kind: resistance
+      unit: ohm
+    V:
+      kind: voltage
+      unit: V
+    I:
+      kind: current
+      unit: A
+      min: 1.0e-06
+  tests:
+  - solve: R
+    input:
+      V: 12
+      I: 2
+    expect:
+      R: 6
+    tolerance: 1.0e-09
+- id: electricity.power.dc
+  name_pl: 'Moc DC: P = V * I'
+  category: electricity
+  tier: specialist
+  kind: calculator
+  tags:
+  - dc
+  - power
+  forms:
+    P: V*I
+  variables:
+    P:
+      kind: power
+      unit: W
+    V:
+      kind: voltage
+      unit: V
+    I:
+      kind: current
+      unit: A
+  tests:
+  - solve: P
+    input:
+      V: 12
+      I: 2
+    expect:
+      P: 24
+    tolerance: 1.0e-09
+- id: electricity.power.resistive
+  name_pl: 'Moc na oporniku: P = I^2 * R'
+  category: electricity
+  tier: specialist
+  kind: calculator
+  tags:
+  - dc
+  - power
+  forms:
+    P: I^2*R
+  variables:
+    P:
+      kind: power
+      unit: W
+    I:
+      kind: current
+      unit: A
+    R:
+      kind: resistance
+      unit: ohm
+      min: 0
+  tests:
+  - solve: P
+    input:
+      I: 2
+      R: 3
+    expect:
+      P: 12
+    tolerance: 1.0e-09
+- id: electricity.resistors.series
+  name_pl: 'Rezystory szeregowo: R = R1 + R2'
+  category: electricity
+  tier: specialist
+  kind: calculator
+  tags:
+  - dc
+  - resistors
+  forms:
+    R: R1+R2
+  variables:
+    R:
+      kind: resistance
+      unit: ohm
+    R1:
+      kind: resistance
+      unit: ohm
+      min: 0
+    R2:
+      kind: resistance
+      unit: ohm
+      min: 0
+  tests:
+  - solve: R
+    input:
+      R1: 100
+      R2: 220
+    expect:
+      R: 320
+    tolerance: 1.0e-09
+- id: electricity.resistors.parallel
+  name_pl: 'Rezystory równolegle: R = 1 / (1/R1 + 1/R2)'
+  category: electricity
+  tier: specialist
+  kind: calculator
+  tags:
+  - dc
+  - resistors
+  forms:
+    R: 1/(1/R1 + 1/R2)
+  variables:
+    R:
+      kind: resistance
+      unit: ohm
+    R1:
+      kind: resistance
+      unit: ohm
+      min: 1.0e-06
+    R2:
+      kind: resistance
+      unit: ohm
+      min: 1.0e-06
+  tests:
+  - solve: R
+    input:
+      R1: 100
+      R2: 100
+    expect:
+      R: 50
+    tolerance: 1.0e-09
+- id: electricity.reactance.capacitive
+  name_pl: 'Reaktancja pojemnościowa: Xc = 1 / (2*pi*f*C)'
+  category: electricity
+  tier: specialist
+  kind: calculator
+  tags:
+  - ac
+  - reactance
+  - capacitor
+  forms:
+    Xc: 1/(2*pi*f*C)
+  variables:
+    Xc:
+      kind: reactance
+      unit: ohm
+    f:
+      kind: frequency
+      unit: Hz
+      min: 1.0e-06
+    C:
+      kind: capacitance
+      unit: F
+      min: 1.0e-12
+    pi:
+      kind: const
+      unit: '1'
+      const: true
+      value: 3.141592653589793
+  tests:
+  - solve: Xc
+    input:
+      f: 50
+      C: 0.0001
+    expect:
+      Xc: 31.830988618379067
+    tolerance: 1.0e-09
+- id: electricity.reactance.inductive
+  name_pl: 'Reaktancja indukcyjna: Xl = 2*pi*f*L'
+  category: electricity
+  tier: specialist
+  kind: calculator
+  tags:
+  - ac
+  - reactance
+  - inductor
+  forms:
+    Xl: 2*pi*f*L
+  variables:
+    Xl:
+      kind: reactance
+      unit: ohm
+    f:
+      kind: frequency
+      unit: Hz
+      min: 1.0e-06
+    L:
+      kind: inductance
+      unit: H
+      min: 1.0e-12
+    pi:
+      kind: const
+      unit: '1'
+      const: true
+      value: 3.141592653589793
+  tests:
+  - solve: Xl
+    input:
+      f: 50
+      L: 0.01
+    expect:
+      Xl: 3.141592653589793
+    tolerance: 1.0e-09
+- id: electricity.rc.time_constant
+  name_pl: 'Stała czasowa RC: tau = R * C'
+  category: electricity
+  tier: specialist
+  kind: calculator
+  tags:
+  - filters
+  - rc
+  forms:
+    tau: R*C
+  variables:
+    tau:
+      kind: time
+      unit: s
+    R:
+      kind: resistance
+      unit: ohm
+      min: 0
+    C:
+      kind: capacitance
+      unit: F
+      min: 0
+  tests:
+  - solve: tau
+    input:
+      R: 1000
+      C: 0.0001
+    expect:
+      tau: 0.1
+    tolerance: 1.0e-09
+- id: electricity.rc.cutoff_freq
+  name_pl: 'Filtr RC: fc = 1 / (2*pi*R*C)'
+  category: electricity
+  tier: specialist
+  kind: calculator
+  tags:
+  - filters
+  - rc
+  forms:
+    fc: 1/(2*pi*R*C)
+  variables:
+    fc:
+      kind: frequency
+      unit: Hz
+    R:
+      kind: resistance
+      unit: ohm
+      min: 1.0e-06
+    C:
+      kind: capacitance
+      unit: F
+      min: 1.0e-12
+    pi:
+      kind: const
+      unit: '1'
+      const: true
+      value: 3.141592653589793
+  tests:
+  - solve: fc
+    input:
+      R: 1000
+      C: 1.0e-07
+    expect:
+      fc: 1591.5494309189537
+    tolerance: 1.0e-09
+- id: electricity.power.ac.single_phase
+  name_pl: 'Moc jednofazowa AC: P = V_rms * I_rms * cos(phi)'
+  category: electricity
+  tier: specialist
+  kind: calculator
+  tags:
+  - ac
+  - power
+  - single_phase
+  forms:
+    P: V*I*pf
+  variables:
+    P:
+      kind: power
+      unit: W
+    V:
+      kind: voltage_rms
+      unit: V
+    I:
+      kind: current_rms
+      unit: A
+    pf:
+      kind: power_factor
+      unit: '1'
+      min: 0
+      max: 1
+  tests:
+  - solve: P
+    input:
+      V: 230
+      I: 5
+      pf: 0.9
+    expect:
+      P: 1035.0
+    tolerance: 1.0e-09
+- id: electricity.power.ac.apparent
+  name_pl: 'Moc pozorna: S = V_rms * I_rms'
+  category: electricity
+  tier: specialist
+  kind: calculator
+  tags:
+  - ac
+  - power
+  forms:
+    S: V*I
+  variables:
+    S:
+      kind: apparent_power
+      unit: VA
+    V:
+      kind: voltage_rms
+      unit: V
+    I:
+      kind: current_rms
+      unit: A
+  tests:
+  - solve: S
+    input:
+      V: 230
+      I: 5
+    expect:
+      S: 1150.0
+    tolerance: 1.0e-09
+- id: electricity.power.ac.reactive
+  name_pl: 'Moc bierna: Q = V_rms * I_rms * sin(phi) (użyj: sin(phi)=sqrt(1-pf^2))'
+  category: electricity
+  tier: specialist
+  kind: calculator
+  tags:
+  - ac
+  - power
+  forms:
+    Q: V*I*sqrt(1-pf^2)
+  variables:
+    Q:
+      kind: reactive_power
+      unit: var
+    V:
+      kind: voltage_rms
+      unit: V
+    I:
+      kind: current_rms
+      unit: A
+    pf:
+      kind: power_factor
+      unit: '1'
+      min: 0
+      max: 1
+  tests:
+  - solve: Q
+    input:
+      V: 230
+      I: 5
+      pf: 0.8
+    expect:
+      Q: 689.9999999999999
+    tolerance: 1.0e-09
+- id: electricity.power.three_phase
+  name_pl: 'Moc trójfazowa: P = sqrt(3) * V_line * I_line * pf'
+  category: electricity
+  tier: specialist
+  kind: calculator
+  tags:
+  - ac
+  - power
+  - three_phase
+  forms:
+    P: sqrt(3)*V*I*pf
+  variables:
+    P:
+      kind: power
+      unit: W
+    V:
+      kind: voltage_line
+      unit: V
+    I:
+      kind: current_line
+      unit: A
+    pf:
+      kind: power_factor
+      unit: '1'
+      min: 0
+      max: 1
+  tests:
+  - solve: P
+    input:
+      V: 400
+      I: 10
+      pf: 0.9
+    expect:
+      P: 6235.382907247958
+    tolerance: 1.0e-09
+- id: electricity.divider.vout
+  name_pl: 'Dzielnik napięcia: Vout = Vin * R2/(R1+R2)'
+  category: electricity
+  tier: specialist
+  kind: calculator
+  tags:
+  - dc
+  - divider
+  forms:
+    Vout: Vin*R2/(R1+R2)
+  variables:
+    Vout:
+      kind: voltage
+      unit: V
+    Vin:
+      kind: voltage
+      unit: V
+    R1:
+      kind: resistance
+      unit: ohm
+      min: 0
+    R2:
+      kind: resistance
+      unit: ohm
+      min: 0
+  tests:
+  - solve: Vout
+    input:
+      Vin: 10
+      R1: 1000
+      R2: 1000
+    expect:
+      Vout: 5
+    tolerance: 1.0e-09
+- id: electricity.led.series_resistor
+  name_pl: 'Rezystor do LED: R = (Vs - Vf) / I'
+  category: electricity
+  tier: specialist
+  kind: calculator
+  tags:
+  - dc
+  - led
+  - practical
+  forms:
+    R: (Vs-Vf)/I
+  variables:
+    R:
+      kind: resistance
+      unit: ohm
+    Vs:
+      kind: voltage
+      unit: V
+    Vf:
+      kind: voltage
+      unit: V
+    I:
+      kind: current
+      unit: A
+      min: 1.0e-06
+  tests:
+  - solve: R
+    input:
+      Vs: 5
+      Vf: 2
+      I: 0.02
+    expect:
+      R: 150
+    tolerance: 1.0e-09

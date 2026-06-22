@@ -1,0 +1,751 @@
+format_version: 1
+catalog_version: 1.4.0
+bundle_version: 1.4.0
+namespace: finance
+min_engine_version: 0.2.0
+formulas:
+- id: finance.interest.simple_fv
+  name_pl: 'Odsetki proste: FV = PV (1 + r t)'
+  category: finance
+  tags:
+  - interest
+  forms:
+    FV: PV*(1 + r*t)
+    PV: FV/(1+r*t)
+  variables:
+    FV:
+      quantity: money
+      unit: PLN
+    PV:
+      quantity: money
+      unit: PLN
+    r:
+      quantity: rate
+      unit: '1'
+    t:
+      quantity: time_years
+      unit: '1'
+      min: 0.0
+  tests:
+  - solve: FV
+    input:
+      PV: 1000
+      r: 0.1
+      t: 2
+    expect:
+      FV: 1200
+  tier: specialist
+  kind: calculator
+- id: finance.interest.compound_fv
+  name_pl: 'Odsetki składane: FV = PV (1+r)^n'
+  category: finance
+  tags:
+  - interest
+  forms:
+    FV: PV*(1+r)^n
+    PV: FV/((1+r)^n)
+    r: (FV/PV)^(1/n)-1
+  variables:
+    FV:
+      quantity: money
+      unit: PLN
+    PV:
+      quantity: money
+      unit: PLN
+    r:
+      quantity: rate
+      unit: '1'
+    n:
+      quantity: periods
+      unit: '1'
+      min: 0.0
+  tests:
+  - solve: FV
+    input:
+      PV: 1000
+      r: 0.1
+      n: 2
+    expect:
+      FV: 1210
+  tier: specialist
+  kind: calculator
+- id: finance.interest.effective_rate
+  name_pl: 'Efektywna stopa roczna: (1+r/m)^m - 1'
+  category: finance
+  tags:
+  - interest
+  forms:
+    re: (1+r/m)^m - 1
+  variables:
+    re:
+      quantity: rate
+      unit: '1'
+    r:
+      quantity: rate
+      unit: '1'
+    m:
+      quantity: compounds_per_year
+      unit: '1'
+      min: 1.0
+  tests:
+  - solve: re
+    input:
+      r: 0.12
+      m: 12
+    expect:
+      re: 0.12682503013196977
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: finance.annuity.payment
+  name_pl: 'Rata (annuitet): PMT = PV * r / (1 - (1+r)^(-n))'
+  category: finance
+  tags:
+  - loan
+  - annuity
+  forms:
+    PMT: PV*r/(1-(1+r)^(-n))
+  variables:
+    PMT:
+      quantity: money
+      unit: PLN
+    PV:
+      quantity: money
+      unit: PLN
+    r:
+      quantity: rate
+      unit: '1'
+    n:
+      quantity: periods
+      unit: '1'
+      min: 1.0
+  tests:
+  - solve: PMT
+    input:
+      PV: 100000
+      r: 0.01
+      n: 12
+    expect:
+      PMT: 8884.87886783416
+    tolerance: 1.0e-09
+  tier: specialist
+  kind: calculator
+- id: finance.annuity.future_value
+  name_pl: 'Przyszła wartość renty: FV = PMT * ((1+r)^n - 1)/r'
+  category: finance
+  tags:
+  - annuity
+  forms:
+    FV: PMT*((1+r)^n - 1)/r
+  variables:
+    FV:
+      quantity: money
+      unit: PLN
+    PMT:
+      quantity: money
+      unit: PLN
+    r:
+      quantity: rate
+      unit: '1'
+    n:
+      quantity: periods
+      unit: '1'
+      min: 1.0
+  tests:
+  - solve: FV
+    input:
+      PMT: 100
+      r: 0.01
+      n: 12
+    expect:
+      FV: 1268.2503013196979
+    tolerance: 1.0e-09
+  tier: specialist
+  kind: calculator
+- id: finance.npv.3_cashflows
+  name_pl: 'NPV (3 przepływy): NPV = -C0 + C1/(1+r) + C2/(1+r)^2'
+  category: finance
+  tags:
+  - npv
+  forms:
+    NPV: -C0 + C1/(1+r) + C2/((1+r)^2)
+  variables:
+    NPV:
+      quantity: money
+      unit: PLN
+    C0:
+      quantity: money
+      unit: PLN
+    C1:
+      quantity: money
+      unit: PLN
+    C2:
+      quantity: money
+      unit: PLN
+    r:
+      quantity: rate
+      unit: '1'
+  tests:
+  - solve: NPV
+    input:
+      C0: 1000
+      C1: 600
+      C2: 600
+      r: 0.1
+    expect:
+      NPV: 41.32231404958662
+    tolerance: 1.0e-09
+  tier: specialist
+  kind: calculator
+- id: finance.cagr
+  name_pl: 'CAGR: (FV/PV)^(1/n) - 1'
+  category: finance
+  tags:
+  - returns
+  forms:
+    cagr: (FV/PV)^(1/n) - 1
+  variables:
+    cagr:
+      quantity: rate
+      unit: '1'
+    FV:
+      quantity: money
+      unit: PLN
+    PV:
+      quantity: money
+      unit: PLN
+    n:
+      quantity: years
+      unit: '1'
+      min: 0.0
+  tests:
+  - solve: cagr
+    input:
+      PV: 100
+      FV: 121
+      n: 2
+    expect:
+      cagr: 0.10000000000000009
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: finance.roi
+  name_pl: 'ROI: (gain - cost)/cost'
+  category: finance
+  tags:
+  - returns
+  forms:
+    roi: (gain-cost)/cost
+  variables:
+    roi:
+      quantity: rate
+      unit: '1'
+    gain:
+      quantity: money
+      unit: PLN
+    cost:
+      quantity: money
+      unit: PLN
+  tests:
+  - solve: roi
+    input:
+      gain: 1200
+      cost: 1000
+    expect:
+      roi: 0.2
+  tier: specialist
+  kind: calculator
+- id: finance.margin.gross
+  name_pl: 'Marża brutto: (price - cost)/price'
+  category: finance
+  tags:
+  - business
+  forms:
+    m: (price-cost)/price
+  variables:
+    m:
+      quantity: rate
+      unit: '1'
+    price:
+      quantity: money
+      unit: PLN
+    cost:
+      quantity: money
+      unit: PLN
+  tests:
+  - solve: m
+    input:
+      price: 100
+      cost: 60
+    expect:
+      m: 0.4
+  tier: specialist
+  kind: calculator
+- id: finance.break_even_units
+  name_pl: 'Próg rentowności (szt.): units = fixed / (price - variable)'
+  category: finance
+  tags:
+  - business
+  forms:
+    units: fixed/(price-variable)
+  variables:
+    units:
+      quantity: count
+      unit: '1'
+      min: 0.0
+    fixed:
+      quantity: money
+      unit: PLN
+    price:
+      quantity: money
+      unit: PLN
+    variable:
+      quantity: money
+      unit: PLN
+  tests:
+  - solve: units
+    input:
+      fixed: 1000
+      price: 50
+      variable: 30
+    expect:
+      units: 50
+  tier: specialist
+  kind: calculator
+- id: finance.discount.present_value
+  name_pl: 'Wartość bieżąca: PV = FV/(1+r)^n'
+  category: finance
+  tags:
+  - discount
+  forms:
+    PV: FV/((1+r)^n)
+  variables:
+    PV:
+      quantity: money
+      unit: PLN
+    FV:
+      quantity: money
+      unit: PLN
+    r:
+      quantity: rate
+      unit: '1'
+    n:
+      quantity: periods
+      unit: '1'
+      min: 0.0
+  tests:
+  - solve: PV
+    input:
+      FV: 1210
+      r: 0.1
+      n: 2
+    expect:
+      PV: 1000
+    tolerance: 1.0e-09
+  tier: specialist
+  kind: calculator
+- id: finance.inflation.real_return
+  name_pl: 'Realna stopa zwrotu: (1+nom)/(1+infl) - 1'
+  category: finance
+  tags:
+  - inflation
+  forms:
+    r_real: (1+r_nom)/(1+infl) - 1
+  variables:
+    r_real:
+      quantity: rate
+      unit: '1'
+    r_nom:
+      quantity: rate
+      unit: '1'
+    infl:
+      quantity: rate
+      unit: '1'
+  tests:
+  - solve: r_real
+    input:
+      r_nom: 0.1
+      infl: 0.05
+    expect:
+      r_real: 0.04761904761904767
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: finance.fee_effective_return
+  name_pl: 'Zwrot po opłacie: r_net = (1+r_gross)*(1-fee) - 1'
+  category: finance
+  tags:
+  - fees
+  forms:
+    r_net: (1+r_gross)*(1-fee) - 1
+  variables:
+    r_net:
+      quantity: rate
+      unit: '1'
+    r_gross:
+      quantity: rate
+      unit: '1'
+    fee:
+      quantity: rate
+      unit: '1'
+  tests:
+  - solve: r_net
+    input:
+      r_gross: 0.1
+      fee: 0.01
+    expect:
+      r_net: 0.08899999999999997
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: finance.tax.capital_gains
+  name_pl: 'Podatek od zysków kapitałowych: tax = profit * rate'
+  category: finance
+  tags:
+  - tax
+  forms:
+    tax: profit*rate
+  variables:
+    tax:
+      quantity: money
+      unit: PLN
+    profit:
+      quantity: money
+      unit: PLN
+    rate:
+      quantity: rate
+      unit: '1'
+  tests:
+  - solve: tax
+    input:
+      profit: 1000
+      rate: 0.19
+    expect:
+      tax: 190
+  tier: specialist
+  kind: calculator
+- id: finance.dca.total_invested
+  name_pl: 'DCA: suma wpłat = pmt * n'
+  category: finance
+  tags:
+  - dca
+  forms:
+    sum: pmt*n
+  variables:
+    sum:
+      quantity: money
+      unit: PLN
+    pmt:
+      quantity: money
+      unit: PLN
+    n:
+      quantity: periods
+      unit: '1'
+      min: 0.0
+  tests:
+  - solve: sum
+    input:
+      pmt: 500
+      n: 12
+    expect:
+      sum: 6000
+  tier: specialist
+  kind: calculator
+- id: finance.dca.future_value_approx
+  name_pl: 'DCA: przybliżone FV (renta): FV = pmt * ((1+r)^n - 1)/r'
+  category: finance
+  tags:
+  - dca
+  forms:
+    FV: pmt*((1+r)^n - 1)/r
+  variables:
+    FV:
+      quantity: money
+      unit: PLN
+    pmt:
+      quantity: money
+      unit: PLN
+    r:
+      quantity: rate
+      unit: '1'
+    n:
+      quantity: periods
+      unit: '1'
+      min: 1.0
+  tests:
+  - solve: FV
+    input:
+      pmt: 100
+      r: 0.01
+      n: 12
+    expect:
+      FV: 1268.2503013196979
+    tolerance: 1.0e-09
+  tier: specialist
+  kind: calculator
+- id: finance.currency.spread
+  name_pl: 'Spread: (sell - buy)/buy'
+  category: finance
+  tags:
+  - fx
+  forms:
+    spread: (sell-buy)/buy
+  variables:
+    spread:
+      quantity: rate
+      unit: '1'
+    buy:
+      quantity: money
+      unit: PLN
+    sell:
+      quantity: money
+      unit: PLN
+  tests:
+  - solve: spread
+    input:
+      buy: 4.0
+      sell: 4.1
+    expect:
+      spread: 0.025
+  tier: specialist
+  kind: calculator
+- id: finance.loan.remaining_balance_one_period
+  name_pl: 'Saldo po 1 okresie: B1 = PV(1+r) - PMT'
+  category: finance
+  tags:
+  - loan
+  forms:
+    B1: PV*(1+r) - PMT
+  variables:
+    B1:
+      quantity: money
+      unit: PLN
+    PV:
+      quantity: money
+      unit: PLN
+    r:
+      quantity: rate
+      unit: '1'
+    PMT:
+      quantity: money
+      unit: PLN
+  tests:
+  - solve: B1
+    input:
+      PV: 1000
+      r: 0.1
+      PMT: 200
+    expect:
+      B1: 900
+  tier: specialist
+  kind: calculator
+- id: finance.payback_period
+  name_pl: 'Okres zwrotu (prosty): payback = cost / annual_cashflow'
+  category: finance
+  tags:
+  - business
+  forms:
+    pb: cost/cf
+  variables:
+    pb:
+      quantity: years
+      unit: '1'
+      min: 0.0
+    cost:
+      quantity: money
+      unit: PLN
+    cf:
+      quantity: money
+      unit: PLN
+  tests:
+  - solve: pb
+    input:
+      cost: 1000
+      cf: 250
+    expect:
+      pb: 4
+  tier: specialist
+  kind: calculator
+- id: finance.risk.sharpe
+  name_pl: 'Sharpe: (r_port - r_free)/sd'
+  category: finance
+  tags:
+  - risk
+  forms:
+    sharpe: (r_port - r_free)/sd
+  variables:
+    sharpe:
+      quantity: value
+      unit: '1'
+    r_port:
+      quantity: rate
+      unit: '1'
+    r_free:
+      quantity: rate
+      unit: '1'
+    sd:
+      quantity: rate
+      unit: '1'
+      min: 0.0
+  tests:
+  - solve: sharpe
+    input:
+      r_port: 0.12
+      r_free: 0.02
+      sd: 0.1
+    expect:
+      sharpe: 1.0
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: finance.risk.drawdown
+  name_pl: 'Obsunięcie kapitału: dd = (peak - trough)/peak'
+  category: finance
+  tags:
+  - risk
+  forms:
+    dd: (peak-trough)/peak
+  variables:
+    dd:
+      quantity: rate
+      unit: '1'
+    peak:
+      quantity: money
+      unit: PLN
+    trough:
+      quantity: money
+      unit: PLN
+  tests:
+  - solve: dd
+    input:
+      peak: 100
+      trough: 80
+    expect:
+      dd: 0.2
+  tier: specialist
+  kind: calculator
+- id: finance.portfolio.weighted_return2
+  name_pl: 'Zwrot portfela (2 aktywa): r = w1 r1 + w2 r2'
+  category: finance
+  tags:
+  - portfolio
+  forms:
+    r: w1*r1 + w2*r2
+  variables:
+    r:
+      quantity: rate
+      unit: '1'
+    w1:
+      quantity: ratio
+      unit: '1'
+      min: 0.0
+      max: 1.0
+    w2:
+      quantity: ratio
+      unit: '1'
+      min: 0.0
+      max: 1.0
+    r1:
+      quantity: rate
+      unit: '1'
+    r2:
+      quantity: rate
+      unit: '1'
+  tests:
+  - solve: r
+    input:
+      w1: 0.6
+      w2: 0.4
+      r1: 0.1
+      r2: 0.0
+    expect:
+      r: 0.06
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: finance.trading.position_size_risk
+  name_pl: 'Wielkość pozycji: size = risk_amount / stop_distance'
+  category: finance
+  tags:
+  - trading
+  forms:
+    size: risk/stop
+  variables:
+    size:
+      quantity: value
+      unit: '1'
+      min: 0.0
+    risk:
+      quantity: money
+      unit: PLN
+    stop:
+      quantity: money
+      unit: PLN
+      min: 0.0
+  tests:
+  - solve: size
+    input:
+      risk: 100
+      stop: 2
+    expect:
+      size: 50
+  tier: specialist
+  kind: calculator
+- id: finance.trading.r_multiple
+  name_pl: 'R-multiple: R = profit / risk'
+  category: finance
+  tags:
+  - trading
+  forms:
+    R: profit/risk
+  variables:
+    R:
+      quantity: value
+      unit: '1'
+    profit:
+      quantity: money
+      unit: PLN
+    risk:
+      quantity: money
+      unit: PLN
+  tests:
+  - solve: R
+    input:
+      profit: 200
+      risk: 100
+    expect:
+      R: 2
+  tier: specialist
+  kind: calculator
+- id: finance.compound.continuous
+  name_pl: 'Kapitalizacja ciągła: FV = PV * exp(r t)'
+  category: finance
+  tags:
+  - interest
+  forms:
+    FV: PV*exp(r*t)
+  variables:
+    FV:
+      quantity: money
+      unit: PLN
+    PV:
+      quantity: money
+      unit: PLN
+    r:
+      quantity: rate
+      unit: '1'
+    t:
+      quantity: time_years
+      unit: '1'
+      min: 0.0
+  tests:
+  - solve: FV
+    input:
+      PV: 1000
+      r: 0.0
+      t: 10
+    expect:
+      FV: 1000
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator

@@ -1,0 +1,148 @@
+format_version: 1
+catalog_version: 1.4.0
+min_engine_version: 0.2.0
+namespace: hvac
+bundle_version: 1.4.0
+bundle_name_pl: HVAC i fizyka budowli
+priority: 80
+description_pl: Straty ciepła, U-value, punkt rosy, moc grzania wody.
+formulas:
+- id: hvac.heat_loss_wall
+  name_pl: 'Straty ciepła przez przegrodę: Q = U * A * dT'
+  category: hvac
+  tier: specialist
+  kind: calculator
+  tags:
+  - building
+  - heat
+  forms:
+    Q: U*A*dT
+  variables:
+    Q:
+      kind: power
+      unit: W
+    U:
+      kind: u_value
+      unit: W/(m^2*K)
+      min: 0
+    A:
+      kind: area
+      unit: m^2
+      min: 0
+    dT:
+      kind: temperature_diff
+      unit: K
+      min: 0
+  tests:
+  - solve: Q
+    input:
+      U: 0.3
+      A: 50
+      dT: 20
+    expect:
+      Q: 300
+    tolerance: 1.0e-09
+- id: hvac.u_value_from_r
+  name_pl: 'Współczynnik U z oporu cieplnego: U = 1 / R'
+  category: hvac
+  tier: specialist
+  kind: calculator
+  tags:
+  - building
+  - insulation
+  forms:
+    U: 1/R
+  variables:
+    U:
+      kind: u_value
+      unit: W/(m^2*K)
+    R:
+      kind: thermal_resistance
+      unit: (m^2*K)/W
+      min: 1.0e-06
+  tests:
+  - solve: U
+    input:
+      R: 5
+    expect:
+      U: 0.2
+    tolerance: 1.0e-09
+- id: hvac.water_heating_power
+  name_pl: 'Moc do podgrzania wody: P = m_dot * c * dT (c≈4186 J/kgK)'
+  category: hvac
+  tier: specialist
+  kind: calculator
+  tags:
+  - water
+  - heating
+  forms:
+    P: m_dot*c*dT
+  variables:
+    P:
+      kind: power
+      unit: W
+    m_dot:
+      kind: mass_flow
+      unit: kg/s
+      min: 0
+    dT:
+      kind: temperature_diff
+      unit: K
+      min: 0
+    c:
+      kind: const
+      unit: J/(kg*K)
+      const: true
+      value: 4186
+  tests:
+  - solve: P
+    input:
+      m_dot: 0.1
+      dT: 30
+    expect:
+      P: 12558.0
+    tolerance: 1.0e-09
+- id: hvac.dew_point_magnus
+  name_pl: 'Punkt rosy (Magnus, °C): Td = (b*γ)/(a-γ), γ=ln(RH/100)+a*T/(b+T)'
+  category: hvac
+  tier: specialist
+  kind: calculator
+  tags:
+  - humidity
+  - dew_point
+  forms:
+    g: ln(RH/100) + a*T/(b+T)
+    Td: (b*g)/(a-g)
+  variables:
+    Td:
+      kind: temperature
+      unit: C
+    T:
+      kind: temperature
+      unit: C
+    RH:
+      kind: humidity
+      unit: '%'
+      min: 0.1
+      max: 100
+    a:
+      kind: const
+      unit: '1'
+      const: true
+      value: 17.62
+    b:
+      kind: const
+      unit: C
+      const: true
+      value: 243.12
+    g:
+      kind: value
+      unit: '1'
+  tests:
+  - solve: Td
+    input:
+      T: 20
+      RH: 50
+    expect:
+      Td: 9.255174598981256
+    tolerance: 1.0e-06

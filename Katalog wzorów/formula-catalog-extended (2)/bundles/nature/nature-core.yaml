@@ -1,0 +1,293 @@
+format_version: 1
+catalog_version: 1.4.0
+bundle_version: 1.4.0
+namespace: nature
+min_engine_version: 0.2.0
+formulas:
+- id: nature.health.bmi
+  name_pl: 'BMI: masa / wzrost^2'
+  category: nature
+  tags:
+  - health
+  forms:
+    bmi: m/(h^2)
+  variables:
+    bmi:
+      quantity: value
+      unit: '1'
+    m:
+      quantity: mass
+      unit: kg
+      min: 0.0
+    h:
+      quantity: length
+      unit: m
+      min: 0.0
+  tests:
+  - solve: bmi
+    input:
+      m: 80
+      h: 1.8
+    expect:
+      bmi: 24.691358024691358
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: nature.health.bsa_mosteller
+  name_pl: 'Powierzchnia ciała BSA (Mosteller): sqrt(h_cm * m_kg / 3600)'
+  category: nature
+  tags:
+  - health
+  forms:
+    bsa: sqrt(h_cm*m_kg/3600)
+  variables:
+    bsa:
+      quantity: value
+      unit: '1'
+    h_cm:
+      quantity: length
+      unit: cm
+      min: 0.0
+    m_kg:
+      quantity: mass
+      unit: kg
+      min: 0.0
+  tests:
+  - solve: bsa
+    input:
+      h_cm: 180
+      m_kg: 80
+    expect:
+      bsa: 2.0
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: nature.health.max_heart_rate
+  name_pl: 'Maks. tętno (przybliżenie): HRmax = 220 - wiek'
+  category: nature
+  tags:
+  - health
+  forms:
+    hrmax: 220-age
+  variables:
+    hrmax:
+      quantity: value
+      unit: '1'
+    age:
+      quantity: years
+      unit: '1'
+      min: 0.0
+  tests:
+  - solve: hrmax
+    input:
+      age: 40
+    expect:
+      hrmax: 180
+  tier: specialist
+  kind: calculator
+- id: nature.environment.dew_point_approx
+  name_pl: 'Punkt rosy (przybliżenie): Td = T - (100-RH)/5'
+  category: nature
+  tags:
+  - environment
+  forms:
+    Td: T - (100-RH)/5
+  variables:
+    Td:
+      quantity: temperature
+      unit: deg
+    T:
+      quantity: temperature
+      unit: deg
+    RH:
+      quantity: percent
+      unit: '1'
+      min: 0.0
+      max: 100.0
+  tests:
+  - solve: Td
+    input:
+      T: 20
+      RH: 50
+    expect:
+      Td: 10
+  tier: specialist
+  kind: calculator
+- id: nature.environment.wind_chill_simple
+  name_pl: 'Odczuwalna temperatura (proste): Twc = T - 0.7*v'
+  category: nature
+  tags:
+  - environment
+  forms:
+    Twc: T - 0.7*v
+  variables:
+    Twc:
+      quantity: temperature
+      unit: deg
+    T:
+      quantity: temperature
+      unit: deg
+    v:
+      quantity: velocity
+      unit: m/s
+      min: 0.0
+  tests:
+  - solve: Twc
+    input:
+      T: 0
+      v: 5
+    expect:
+      Twc: -3.5
+  tier: specialist
+  kind: calculator
+- id: nature.chemistry.molarity
+  name_pl: 'Stężenie molowe: c = n/V'
+  category: nature
+  tags:
+  - chemistry
+  forms:
+    c: n/V
+  variables:
+    c:
+      quantity: value
+      unit: '1'
+      min: 0.0
+    n:
+      quantity: amount_of_substance
+      unit: mol
+      min: 0.0
+    V:
+      quantity: volume
+      unit: L
+      min: 0.0
+  tests:
+  - solve: c
+    input:
+      n: 1
+      V: 2
+    expect:
+      c: 0.5
+  tier: specialist
+  kind: calculator
+- id: nature.chemistry.dilution
+  name_pl: 'Rozcieńczenie: C1 V1 = C2 V2'
+  category: nature
+  tags:
+  - chemistry
+  forms:
+    C2: C1*V1/V2
+  variables:
+    C2:
+      quantity: value
+      unit: '1'
+    C1:
+      quantity: value
+      unit: '1'
+    V1:
+      quantity: volume
+      unit: L
+      min: 0.0
+    V2:
+      quantity: volume
+      unit: L
+      min: 0.0
+  tests:
+  - solve: C2
+    input:
+      C1: 2
+      V1: 1
+      V2: 2
+    expect:
+      C2: 1
+  tier: specialist
+  kind: calculator
+- id: nature.environment.pressure_altitude_simple
+  name_pl: 'Ciśnienie na wysokości (proste): p = p0 - k*h'
+  category: nature
+  tags:
+  - environment
+  forms:
+    p: p0 - k*h
+  variables:
+    p:
+      quantity: pressure
+      unit: Pa
+    p0:
+      quantity: pressure
+      unit: Pa
+    k:
+      quantity: value
+      unit: '1'
+    h:
+      quantity: length
+      unit: m
+      min: 0.0
+  tests:
+  - solve: p
+    input:
+      p0: 101325
+      k: 12
+      h: 100
+    expect:
+      p: 100125
+  tier: specialist
+  kind: calculator
+- id: nature.health.water_intake_simple
+  name_pl: 'Woda (przybliżenie): litry = m_kg * 0.035'
+  category: nature
+  tags:
+  - health
+  forms:
+    L: m_kg*0.035
+  variables:
+    L:
+      quantity: volume
+      unit: L
+      min: 0.0
+    m_kg:
+      quantity: mass
+      unit: kg
+      min: 0.0
+  tests:
+  - solve: L
+    input:
+      m_kg: 80
+    expect:
+      L: 2.8
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: nature.astronomy.escape_velocity
+  name_pl: 'Prędkość ucieczki: v = sqrt(2 G M / r)'
+  category: nature
+  tags:
+  - astronomy
+  forms:
+    v: sqrt(2*G*M/r)
+  variables:
+    v:
+      quantity: velocity
+      unit: m/s
+    G:
+      quantity: constant
+      unit: '1'
+      const: true
+      value: 6.6743e-11
+    M:
+      quantity: mass
+      unit: kg
+    r:
+      quantity: length
+      unit: m
+      min: 0.0
+  tests:
+  - solve: v
+    input:
+      G: 6.6743e-11
+      M: 5.972e+24
+      r: 6371000.0
+    expect:
+      v: 11185.97789184991
+    tolerance: 1.0e-06
+  tier: specialist
+  kind: calculator
