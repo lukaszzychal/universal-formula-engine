@@ -1,0 +1,2 @@
+/usr/bin/ar qc libformula_catalog.a CMakeFiles/formula_catalog.dir/src/mini_json.cpp.o CMakeFiles/formula_catalog.dir/src/tokenizer.cpp.o CMakeFiles/formula_catalog.dir/src/parser.cpp.o CMakeFiles/formula_catalog.dir/src/evaluator.cpp.o CMakeFiles/formula_catalog.dir/src/catalog.cpp.o CMakeFiles/formula_catalog.dir/src/c_api.cpp.o
+/usr/bin/ranlib libformula_catalog.a

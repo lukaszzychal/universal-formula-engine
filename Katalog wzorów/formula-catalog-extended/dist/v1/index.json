@@ -1,0 +1,117 @@
+{
+  "format_version": 1,
+  "catalog_version": "1.4.0",
+  "engine_min_version": "0.2.0",
+  "bundles": [
+    {
+      "file": "bundles/chem-core.yaml",
+      "namespace": "chem",
+      "bundle_version": "1.4.0",
+      "catalog_version": "1.4.0",
+      "min_engine_version": "0.2.0",
+      "sha256": "08041b02b0707fa2fb4e2f9ab74a89b3a7bba491433d05266b3a220a7cf70758",
+      "count": 5
+    },
+    {
+      "file": "bundles/daily-core.yaml",
+      "namespace": "daily",
+      "bundle_version": "1.4.0",
+      "catalog_version": "1.4.0",
+      "min_engine_version": "0.2.0",
+      "sha256": "cd5efc62d49346aafa751235b811f421b9499be7c1232028a1bfef5d47f74d50",
+      "count": 25
+    },
+    {
+      "file": "bundles/electricity-core.yaml",
+      "namespace": "electricity",
+      "bundle_version": "1.4.0",
+      "catalog_version": "1.4.0",
+      "min_engine_version": "0.2.0",
+      "sha256": "a4f8d0f16df22982d898cea120cd4929a05560815b063d438833a4909b5e3481",
+      "count": 17
+    },
+    {
+      "file": "bundles/electronics-core.yaml",
+      "namespace": "electronics",
+      "bundle_version": "1.4.0",
+      "catalog_version": "1.4.0",
+      "min_engine_version": "0.2.0",
+      "sha256": "bef53bc723f381d2997135a63b050867a78a89f2904c27b0fe4dcb9fd65fc9db",
+      "count": 43
+    },
+    {
+      "file": "bundles/finance-core.yaml",
+      "namespace": "finance",
+      "bundle_version": "1.4.0",
+      "catalog_version": "1.4.0",
+      "min_engine_version": "0.2.0",
+      "sha256": "93490063f4e178493ad8e79f1fb34e1c9af00bfddefe3ebe9965de1c07ed46bb",
+      "count": 25
+    },
+    {
+      "file": "bundles/health-core.yaml",
+      "namespace": "health",
+      "bundle_version": "1.4.0",
+      "catalog_version": "1.4.0",
+      "min_engine_version": "0.2.0",
+      "sha256": "56b1e2a286c9a52010c3f5ddc58e7b2dc40904ce6823653b34eaa25897a95797",
+      "count": 8
+    },
+    {
+      "file": "bundles/hvac-core.yaml",
+      "namespace": "hvac",
+      "bundle_version": "1.4.0",
+      "catalog_version": "1.4.0",
+      "min_engine_version": "0.2.0",
+      "sha256": "921a90b8d1c58089eb916aa0873b75551ffe5bdf28d1c4dad7fb5be29886b76e",
+      "count": 4
+    },
+    {
+      "file": "bundles/it-core.yaml",
+      "namespace": "it",
+      "bundle_version": "1.4.0",
+      "catalog_version": "1.4.0",
+      "min_engine_version": "0.2.0",
+      "sha256": "dffb5c099f519b84edc539a9895093fe813ab5e5a4f6dbe8a1ebb1055fb2039b",
+      "count": 11
+    },
+    {
+      "file": "bundles/math-core.yaml",
+      "namespace": "math",
+      "bundle_version": "1.4.0",
+      "catalog_version": "1.4.0",
+      "min_engine_version": "0.2.0",
+      "sha256": "33856820efac77db7fe3ed464efda460ffd4453006deb3ad74b8f1384e396026",
+      "count": 134
+    },
+    {
+      "file": "bundles/nature-core.yaml",
+      "namespace": "nature",
+      "bundle_version": "1.4.0",
+      "catalog_version": "1.4.0",
+      "min_engine_version": "0.2.0",
+      "sha256": "04f87fa24acf1c799741df9351bd7194eb646d3f52155b5e3ba38a030c47769c",
+      "count": 10
+    },
+    {
+      "file": "bundles/physics-core.yaml",
+      "namespace": "physics",
+      "bundle_version": "1.4.0",
+      "catalog_version": "1.4.0",
+      "min_engine_version": "0.2.0",
+      "sha256": "b027a96cd795a0011580f32de8edf371bb85f5431d9dfa2d729134b2a1b90ae3",
+      "count": 74
+    },
+    {
+      "file": "bundles/stats-core.yaml",
+      "namespace": "stats",
+      "bundle_version": "1.4.0",
+      "catalog_version": "1.4.0",
+      "min_engine_version": "0.2.0",
+      "sha256": "b3513066b08c2f28c3285e96a540ab130a12cc39741c3252fb8a5d5f730e39b9",
+      "count": 7
+    }
+  ],
+  "total_formulas": 363,
+  "sha256_formulas": "e7463cae9c62d970b630819a390c233d56e043473ef953b1ddc34da52daf5d7f"
+}

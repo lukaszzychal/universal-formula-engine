@@ -1,0 +1,4 @@
+/mnt/data/formula-catalog-extended/packages/cpp-formula-catalog/build/CMakeFiles/formula_catalog.dir
+/mnt/data/formula-catalog-extended/packages/cpp-formula-catalog/build/CMakeFiles/fc_eval.dir
+/mnt/data/formula-catalog-extended/packages/cpp-formula-catalog/build/CMakeFiles/edit_cache.dir
+/mnt/data/formula-catalog-extended/packages/cpp-formula-catalog/build/CMakeFiles/rebuild_cache.dir

@@ -1,0 +1,1331 @@
+format_version: 1
+catalog_version: 1.4.0
+bundle_version: 1.4.0
+namespace: electronics
+min_engine_version: 0.2.0
+formulas:
+- id: electronics.ohm_law
+  name_pl: Prawo Ohma
+  category: electronics
+  tags:
+  - dc
+  forms:
+    V: I*R
+    I: V/R
+    R: V/I
+  variables:
+    V:
+      quantity: voltage
+      unit: V
+    I:
+      quantity: current
+      unit: A
+    R:
+      quantity: resistance
+      unit: Ohm
+      min: 0.0
+  tests:
+  - solve: V
+    input:
+      I: 2
+      R: 5
+    expect:
+      V: 10
+  tier: specialist
+  kind: calculator
+- id: electronics.power_dc
+  name_pl: 'Moc (DC): P = V I'
+  category: electronics
+  tags:
+  - dc
+  - power
+  forms:
+    P: V*I
+    V: P/I
+    I: P/V
+  variables:
+    P:
+      quantity: power
+      unit: W
+    V:
+      quantity: voltage
+      unit: V
+    I:
+      quantity: current
+      unit: A
+  tests:
+  - solve: P
+    input:
+      V: 12
+      I: 2
+    expect:
+      P: 24
+  tier: specialist
+  kind: calculator
+- id: electronics.resistors.series
+  name_pl: 'Rezystory szeregowo: R = R1 + R2'
+  category: electronics
+  tags:
+  - resistors
+  forms:
+    R: R1+R2
+  variables:
+    R:
+      quantity: resistance
+      unit: Ohm
+      min: 0.0
+    R1:
+      quantity: resistance
+      unit: Ohm
+      min: 0.0
+    R2:
+      quantity: resistance
+      unit: Ohm
+      min: 0.0
+  tests:
+  - solve: R
+    input:
+      R1: 100
+      R2: 220
+    expect:
+      R: 320
+  tier: specialist
+  kind: calculator
+  requires:
+    R:
+    - R1
+    - R2
+  outputs:
+  - R
+- id: electronics.resistors.parallel
+  name_pl: 'Rezystory równolegle: 1/R = 1/R1 + 1/R2'
+  category: electronics
+  tags:
+  - resistors
+  forms:
+    R: 1/(1/R1 + 1/R2)
+  variables:
+    R:
+      quantity: resistance
+      unit: Ohm
+      min: 0.0
+    R1:
+      quantity: resistance
+      unit: Ohm
+      min: 0.0
+    R2:
+      quantity: resistance
+      unit: Ohm
+      min: 0.0
+  tests:
+  - solve: R
+    input:
+      R1: 100
+      R2: 100
+    expect:
+      R: 50
+  tier: specialist
+  kind: calculator
+  requires:
+    R:
+    - R1
+    - R2
+  outputs:
+  - R
+- id: electronics.voltage_divider
+  name_pl: 'Dzielnik napięcia: Vout = Vin * R2/(R1+R2)'
+  category: electronics
+  tags:
+  - resistors
+  - dc
+  forms:
+    Vout: Vin*R2/(R1+R2)
+  variables:
+    Vout:
+      quantity: voltage
+      unit: V
+    Vin:
+      quantity: voltage
+      unit: V
+    R1:
+      quantity: resistance
+      unit: Ohm
+      min: 0.0
+    R2:
+      quantity: resistance
+      unit: Ohm
+      min: 0.0
+  tests:
+  - solve: Vout
+    input:
+      Vin: 10
+      R1: 100
+      R2: 100
+    expect:
+      Vout: 5
+  tier: specialist
+  kind: calculator
+- id: electronics.capacitors.parallel
+  name_pl: 'Kondensatory równolegle: C = C1 + C2'
+  category: electronics
+  tags:
+  - capacitors
+  forms:
+    C: C1+C2
+  variables:
+    C:
+      quantity: capacitance
+      unit: F
+      min: 0.0
+    C1:
+      quantity: capacitance
+      unit: F
+      min: 0.0
+    C2:
+      quantity: capacitance
+      unit: F
+      min: 0.0
+  tests:
+  - solve: C
+    input:
+      C1: 1.0e-06
+      C2: 2.0e-06
+    expect:
+      C: 3.0e-06
+    tolerance: 1.0e-18
+  tier: specialist
+  kind: calculator
+- id: electronics.capacitors.series
+  name_pl: 'Kondensatory szeregowo: 1/C = 1/C1 + 1/C2'
+  category: electronics
+  tags:
+  - capacitors
+  forms:
+    C: 1/(1/C1 + 1/C2)
+  variables:
+    C:
+      quantity: capacitance
+      unit: F
+      min: 0.0
+    C1:
+      quantity: capacitance
+      unit: F
+      min: 0.0
+    C2:
+      quantity: capacitance
+      unit: F
+      min: 0.0
+  tests:
+  - solve: C
+    input:
+      C1: 1.0e-06
+      C2: 1.0e-06
+    expect:
+      C: 5.0e-07
+    tolerance: 1.0e-18
+  tier: specialist
+  kind: calculator
+- id: electronics.rc_time_constant
+  name_pl: 'Stała czasowa RC: tau = R C'
+  category: electronics
+  tags:
+  - rc
+  forms:
+    tau: R*C
+    R: tau/C
+    C: tau/R
+  variables:
+    tau:
+      quantity: time
+      unit: s
+      min: 0.0
+    R:
+      quantity: resistance
+      unit: Ohm
+      min: 0.0
+    C:
+      quantity: capacitance
+      unit: F
+      min: 0.0
+  tests:
+  - solve: tau
+    input:
+      R: 1000
+      C: 1.0e-06
+    expect:
+      tau: 0.001
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: electronics.rc_cutoff
+  name_pl: 'Częstotliwość graniczna RC: f_c = 1/(2 pi R C)'
+  category: electronics
+  tags:
+  - filters
+  - rc
+  forms:
+    fc: 1/(2*pi*R*C)
+  variables:
+    fc:
+      quantity: frequency
+      unit: Hz
+      min: 0.0
+    pi:
+      quantity: constant
+      unit: '1'
+      const: true
+      value: 3.141592653589793
+    R:
+      quantity: resistance
+      unit: Ohm
+      min: 0.0
+    C:
+      quantity: capacitance
+      unit: F
+      min: 0.0
+  tests:
+  - solve: fc
+    input:
+      pi: 3.141592653589793
+      R: 1000
+      C: 1.0e-06
+    expect:
+      fc: 159.15494309189535
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: electronics.reactive_capacitive
+  name_pl: 'Reaktancja pojemnościowa: Xc = 1/(2 pi f C)'
+  category: electronics
+  tags:
+  - ac
+  - capacitors
+  forms:
+    Xc: 1/(2*pi*f*C)
+  variables:
+    Xc:
+      quantity: resistance
+      unit: Ohm
+      min: 0.0
+    pi:
+      quantity: constant
+      unit: '1'
+      const: true
+      value: 3.141592653589793
+    f:
+      quantity: frequency
+      unit: Hz
+      min: 0.0
+    C:
+      quantity: capacitance
+      unit: F
+      min: 0.0
+  tests:
+  - solve: Xc
+    input:
+      pi: 3.141592653589793
+      f: 50
+      C: 1.0e-06
+    expect:
+      Xc: 3183.098861837907
+    tolerance: 1.0e-09
+  tier: specialist
+  kind: calculator
+- id: electronics.reactive_inductive
+  name_pl: 'Reaktancja indukcyjna: Xl = 2 pi f L'
+  category: electronics
+  tags:
+  - ac
+  - inductors
+  forms:
+    Xl: 2*pi*f*L
+  variables:
+    Xl:
+      quantity: resistance
+      unit: Ohm
+      min: 0.0
+    pi:
+      quantity: constant
+      unit: '1'
+      const: true
+      value: 3.141592653589793
+    f:
+      quantity: frequency
+      unit: Hz
+      min: 0.0
+    L:
+      quantity: inductance
+      unit: H
+      min: 0.0
+  tests:
+  - solve: Xl
+    input:
+      pi: 3.141592653589793
+      f: 50
+      L: 0.01
+    expect:
+      Xl: 3.141592653589793
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: electronics.impedance_rlc_magnitude
+  name_pl: 'Impedancja (moduł): Z = sqrt(R^2 + (Xl - Xc)^2)'
+  category: electronics
+  tags:
+  - ac
+  - impedance
+  forms:
+    Z: sqrt(R^2 + (Xl - Xc)^2)
+  variables:
+    Z:
+      quantity: resistance
+      unit: Ohm
+      min: 0.0
+    R:
+      quantity: resistance
+      unit: Ohm
+      min: 0.0
+    Xl:
+      quantity: resistance
+      unit: Ohm
+      min: 0.0
+    Xc:
+      quantity: resistance
+      unit: Ohm
+      min: 0.0
+  tests:
+  - solve: Z
+    input:
+      R: 3
+      Xl: 4
+      Xc: 0
+    expect:
+      Z: 5
+  tier: specialist
+  kind: calculator
+- id: electronics.lc_resonant_frequency
+  name_pl: 'Rezonans LC: f0 = 1/(2 pi sqrt(L C))'
+  category: electronics
+  tags:
+  - ac
+  - resonance
+  forms:
+    f0: 1/(2*pi*sqrt(L*C))
+  variables:
+    f0:
+      quantity: frequency
+      unit: Hz
+      min: 0.0
+    pi:
+      quantity: constant
+      unit: '1'
+      const: true
+      value: 3.141592653589793
+    L:
+      quantity: inductance
+      unit: H
+      min: 0.0
+    C:
+      quantity: capacitance
+      unit: F
+      min: 0.0
+  tests:
+  - solve: f0
+    input:
+      pi: 3.141592653589793
+      L: 0.01
+      C: 1.0e-06
+    expect:
+      f0: 1591.5494309189535
+    tolerance: 1.0e-09
+  tier: specialist
+  kind: calculator
+- id: electronics.rms_sine
+  name_pl: 'Wartość skuteczna sinusoidy: Vrms = Vp/sqrt(2)'
+  category: electronics
+  tags:
+  - ac
+  forms:
+    Vrms: Vp/sqrt(2)
+    Vp: Vrms*sqrt(2)
+  variables:
+    Vrms:
+      quantity: voltage
+      unit: V
+      min: 0.0
+    Vp:
+      quantity: voltage
+      unit: V
+      min: 0.0
+  tests:
+  - solve: Vrms
+    input:
+      Vp: 10
+    expect:
+      Vrms: 7.071067811865475
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: electronics.db_voltage_gain
+  name_pl: 'Wzmocnienie napięciowe w dB: dB = 20 log10(Vout/Vin)'
+  category: electronics
+  tags:
+  - ac
+  - db
+  forms:
+    dB: 20*log10(Vout/Vin)
+  variables:
+    dB:
+      quantity: value
+      unit: '1'
+    Vout:
+      quantity: voltage
+      unit: V
+      min: 0.0
+    Vin:
+      quantity: voltage
+      unit: V
+      min: 0.0
+  tests:
+  - solve: dB
+    input:
+      Vout: 10
+      Vin: 1
+    expect:
+      dB: 20
+  tier: specialist
+  kind: calculator
+- id: electronics.led_resistor
+  name_pl: 'Rezystor do diody LED: R = (Vs - Vf)/I'
+  category: electronics
+  tags:
+  - dc
+  - led
+  forms:
+    R: (Vs - Vf)/I
+  variables:
+    R:
+      quantity: resistance
+      unit: Ohm
+      min: 0.0
+    Vs:
+      quantity: voltage
+      unit: V
+    Vf:
+      quantity: voltage
+      unit: V
+    I:
+      quantity: current
+      unit: A
+      min: 0.0
+  tests:
+  - solve: R
+    input:
+      Vs: 5
+      Vf: 2
+      I: 0.02
+    expect:
+      R: 150
+  tier: specialist
+  kind: calculator
+- id: electronics.battery_runtime_hours
+  name_pl: 'Czas pracy baterii (h): t = Ah / A'
+  category: electronics
+  tags:
+  - dc
+  - battery
+  forms:
+    t: Ah/A
+  variables:
+    t:
+      quantity: time
+      unit: h
+      min: 0.0
+    Ah:
+      quantity: capacity
+      unit: '1'
+      min: 0.0
+    A:
+      quantity: current
+      unit: A
+      min: 0.0
+  tests:
+  - solve: t
+    input:
+      Ah: 2
+      A: 0.5
+    expect:
+      t: 4
+  tier: specialist
+  kind: calculator
+- id: electronics.resistors.series3
+  name_pl: 'Rezystory szeregowo (3): R = R1+R2+R3'
+  category: electronics
+  tags:
+  - resistors
+  forms:
+    R: R1+R2+R3
+  variables:
+    R:
+      quantity: resistance
+      unit: Ohm
+      min: 0.0
+    R1:
+      quantity: resistance
+      unit: Ohm
+      min: 0.0
+    R2:
+      quantity: resistance
+      unit: Ohm
+      min: 0.0
+    R3:
+      quantity: resistance
+      unit: Ohm
+      min: 0.0
+  tests:
+  - solve: R
+    input:
+      R1: 10
+      R2: 20
+      R3: 30
+    expect:
+      R: 60
+  tier: specialist
+  kind: calculator
+- id: electronics.resistors.parallel3
+  name_pl: 'Rezystory równolegle (3): 1/R = 1/R1+1/R2+1/R3'
+  category: electronics
+  tags:
+  - resistors
+  forms:
+    R: 1/(1/R1 + 1/R2 + 1/R3)
+  variables:
+    R:
+      quantity: resistance
+      unit: Ohm
+      min: 0.0
+    R1:
+      quantity: resistance
+      unit: Ohm
+      min: 0.0
+    R2:
+      quantity: resistance
+      unit: Ohm
+      min: 0.0
+    R3:
+      quantity: resistance
+      unit: Ohm
+      min: 0.0
+  tests:
+  - solve: R
+    input:
+      R1: 100
+      R2: 100
+      R3: 100
+    expect:
+      R: 33.333333333333336
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: electronics.power_resistor_from_v_r_r1
+  name_pl: Moc na rezystorze (P = V^2/R), przykład R=1 Ohm
+  category: electronics
+  tags:
+  - dc
+  - power
+  forms:
+    P: V^2/R
+  variables:
+    P:
+      quantity: power
+      unit: W
+    V:
+      quantity: voltage
+      unit: V
+    R:
+      quantity: resistance
+      unit: Ohm
+      const: true
+      value: 1.0
+  tests:
+  - solve: P
+    input:
+      V: 2
+      R: 1.0
+    expect:
+      P: 4.0
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: electronics.power_resistor_from_v_r_r2
+  name_pl: Moc na rezystorze (P = V^2/R), przykład R=2 Ohm
+  category: electronics
+  tags:
+  - dc
+  - power
+  forms:
+    P: V^2/R
+  variables:
+    P:
+      quantity: power
+      unit: W
+    V:
+      quantity: voltage
+      unit: V
+    R:
+      quantity: resistance
+      unit: Ohm
+      const: true
+      value: 2.0
+  tests:
+  - solve: P
+    input:
+      V: 2
+      R: 2.0
+    expect:
+      P: 2.0
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: electronics.power_resistor_from_v_r_r3
+  name_pl: Moc na rezystorze (P = V^2/R), przykład R=3 Ohm
+  category: electronics
+  tags:
+  - dc
+  - power
+  forms:
+    P: V^2/R
+  variables:
+    P:
+      quantity: power
+      unit: W
+    V:
+      quantity: voltage
+      unit: V
+    R:
+      quantity: resistance
+      unit: Ohm
+      const: true
+      value: 3.0
+  tests:
+  - solve: P
+    input:
+      V: 2
+      R: 3.0
+    expect:
+      P: 1.3333333333333333
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: electronics.power_resistor_from_v_r_r4
+  name_pl: Moc na rezystorze (P = V^2/R), przykład R=4 Ohm
+  category: electronics
+  tags:
+  - dc
+  - power
+  forms:
+    P: V^2/R
+  variables:
+    P:
+      quantity: power
+      unit: W
+    V:
+      quantity: voltage
+      unit: V
+    R:
+      quantity: resistance
+      unit: Ohm
+      const: true
+      value: 4.0
+  tests:
+  - solve: P
+    input:
+      V: 2
+      R: 4.0
+    expect:
+      P: 1.0
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: electronics.power_resistor_from_v_r_r5
+  name_pl: Moc na rezystorze (P = V^2/R), przykład R=5 Ohm
+  category: electronics
+  tags:
+  - dc
+  - power
+  forms:
+    P: V^2/R
+  variables:
+    P:
+      quantity: power
+      unit: W
+    V:
+      quantity: voltage
+      unit: V
+    R:
+      quantity: resistance
+      unit: Ohm
+      const: true
+      value: 5.0
+  tests:
+  - solve: P
+    input:
+      V: 2
+      R: 5.0
+    expect:
+      P: 0.8
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: electronics.power_resistor_from_v_r_r6
+  name_pl: Moc na rezystorze (P = V^2/R), przykład R=6 Ohm
+  category: electronics
+  tags:
+  - dc
+  - power
+  forms:
+    P: V^2/R
+  variables:
+    P:
+      quantity: power
+      unit: W
+    V:
+      quantity: voltage
+      unit: V
+    R:
+      quantity: resistance
+      unit: Ohm
+      const: true
+      value: 6.0
+  tests:
+  - solve: P
+    input:
+      V: 2
+      R: 6.0
+    expect:
+      P: 0.6666666666666666
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: electronics.power_resistor_from_v_r_r8
+  name_pl: Moc na rezystorze (P = V^2/R), przykład R=8 Ohm
+  category: electronics
+  tags:
+  - dc
+  - power
+  forms:
+    P: V^2/R
+  variables:
+    P:
+      quantity: power
+      unit: W
+    V:
+      quantity: voltage
+      unit: V
+    R:
+      quantity: resistance
+      unit: Ohm
+      const: true
+      value: 8.0
+  tests:
+  - solve: P
+    input:
+      V: 2
+      R: 8.0
+    expect:
+      P: 0.5
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: electronics.power_resistor_from_v_r_r10
+  name_pl: Moc na rezystorze (P = V^2/R), przykład R=10 Ohm
+  category: electronics
+  tags:
+  - dc
+  - power
+  forms:
+    P: V^2/R
+  variables:
+    P:
+      quantity: power
+      unit: W
+    V:
+      quantity: voltage
+      unit: V
+    R:
+      quantity: resistance
+      unit: Ohm
+      const: true
+      value: 10.0
+  tests:
+  - solve: P
+    input:
+      V: 2
+      R: 10.0
+    expect:
+      P: 0.4
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: electronics.power_from_i_r
+  name_pl: 'Moc: P = I^2 R'
+  category: electronics
+  tags:
+  - dc
+  - power
+  forms:
+    P: I^2*R
+  variables:
+    P:
+      quantity: power
+      unit: W
+    I:
+      quantity: current
+      unit: A
+    R:
+      quantity: resistance
+      unit: Ohm
+      min: 0.0
+  tests:
+  - solve: P
+    input:
+      I: 2
+      R: 5
+    expect:
+      P: 20
+  tier: specialist
+  kind: calculator
+- id: electronics.capacitor_charge
+  name_pl: 'Ładunek kondensatora: Q = C V'
+  category: electronics
+  tags:
+  - capacitors
+  forms:
+    Q: C*V
+  variables:
+    Q:
+      quantity: charge
+      unit: Coul
+    C:
+      quantity: capacitance
+      unit: F
+      min: 0.0
+    V:
+      quantity: voltage
+      unit: V
+  tests:
+  - solve: Q
+    input:
+      C: 1.0e-06
+      V: 5
+    expect:
+      Q: 5.0e-06
+    tolerance: 1.0e-18
+  tier: specialist
+  kind: calculator
+- id: electronics.rc_charge_voltage
+  name_pl: 'Ładowanie RC: Vc(t) = Vs (1 - exp(-t/RC))'
+  category: electronics
+  tags:
+  - rc
+  - transient
+  forms:
+    Vc: Vs*(1-exp(-t/(R*C)))
+  variables:
+    Vc:
+      quantity: voltage
+      unit: V
+    Vs:
+      quantity: voltage
+      unit: V
+    t:
+      quantity: time
+      unit: s
+      min: 0.0
+    R:
+      quantity: resistance
+      unit: Ohm
+      min: 0.0
+    C:
+      quantity: capacitance
+      unit: F
+      min: 0.0
+  tests:
+  - solve: Vc
+    input:
+      Vs: 5
+      t: 0
+      R: 1000
+      C: 1.0e-06
+    expect:
+      Vc: 0
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: electronics.rc_discharge_voltage
+  name_pl: 'Rozładowanie RC: Vc(t) = V0 exp(-t/RC)'
+  category: electronics
+  tags:
+  - rc
+  - transient
+  forms:
+    Vc: V0*exp(-t/(R*C))
+  variables:
+    Vc:
+      quantity: voltage
+      unit: V
+    V0:
+      quantity: voltage
+      unit: V
+    t:
+      quantity: time
+      unit: s
+      min: 0.0
+    R:
+      quantity: resistance
+      unit: Ohm
+      min: 0.0
+    C:
+      quantity: capacitance
+      unit: F
+      min: 0.0
+  tests:
+  - solve: Vc
+    input:
+      V0: 5
+      t: 0
+      R: 1000
+      C: 1.0e-06
+    expect:
+      Vc: 5
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: electronics.inductor_energy
+  name_pl: 'Energia w cewce: E = 1/2 L I^2'
+  category: electronics
+  tags:
+  - inductors
+  - energy
+  forms:
+    E: 0.5*L*I^2
+  variables:
+    E:
+      quantity: energy
+      unit: J
+    L:
+      quantity: inductance
+      unit: H
+      min: 0.0
+    I:
+      quantity: current
+      unit: A
+  tests:
+  - solve: E
+    input:
+      L: 0.01
+      I: 2
+    expect:
+      E: 0.02
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: electronics.transformer_ratio
+  name_pl: 'Transformator: Vs/Vp = Ns/Np'
+  category: electronics
+  tags:
+  - ac
+  - transformer
+  forms:
+    Vs: Vp*Ns/Np
+  variables:
+    Vs:
+      quantity: voltage
+      unit: V
+    Vp:
+      quantity: voltage
+      unit: V
+    Ns:
+      quantity: turns
+      unit: '1'
+      min: 0.0
+    Np:
+      quantity: turns
+      unit: '1'
+      min: 0.0
+  tests:
+  - solve: Vs
+    input:
+      Vp: 230
+      Ns: 10
+      Np: 100
+    expect:
+      Vs: 23
+  tier: specialist
+  kind: calculator
+- id: electronics.opamp_non_inverting_gain
+  name_pl: 'Wzmocnienie wzmacniacza nieodwracającego: Av = 1 + R2/R1'
+  category: electronics
+  tags:
+  - opamp
+  forms:
+    Av: 1 + R2/R1
+  variables:
+    Av:
+      quantity: gain
+      unit: '1'
+    R1:
+      quantity: resistance
+      unit: Ohm
+      min: 0.0
+    R2:
+      quantity: resistance
+      unit: Ohm
+      min: 0.0
+  tests:
+  - solve: Av
+    input:
+      R1: 1000
+      R2: 1000
+    expect:
+      Av: 2
+  tier: specialist
+  kind: calculator
+- id: electronics.opamp_inverting_gain
+  name_pl: 'Wzmocnienie wzmacniacza odwracającego: Av = -R2/R1'
+  category: electronics
+  tags:
+  - opamp
+  forms:
+    Av: -R2/R1
+  variables:
+    Av:
+      quantity: gain
+      unit: '1'
+    R1:
+      quantity: resistance
+      unit: Ohm
+      min: 0.0
+    R2:
+      quantity: resistance
+      unit: Ohm
+      min: 0.0
+  tests:
+  - solve: Av
+    input:
+      R1: 1000
+      R2: 2000
+    expect:
+      Av: -2
+  tier: specialist
+  kind: calculator
+- id: electronics.pwm_average_voltage
+  name_pl: 'PWM: napięcie średnie Vavg = Vp * duty'
+  category: electronics
+  tags:
+  - pwm
+  forms:
+    Vavg: Vp*duty
+  variables:
+    Vavg:
+      quantity: voltage
+      unit: V
+    Vp:
+      quantity: voltage
+      unit: V
+    duty:
+      quantity: ratio
+      unit: '1'
+      min: 0.0
+      max: 1.0
+  tests:
+  - solve: Vavg
+    input:
+      Vp: 10
+      duty: 0.5
+    expect:
+      Vavg: 5
+  tier: specialist
+  kind: calculator
+- id: electronics.ripple_voltage_capacitor
+  name_pl: 'Tętnienia na kondensatorze (przybliżenie): Vr = I/(f*C)'
+  category: electronics
+  tags:
+  - power
+  - rectifier
+  forms:
+    Vr: I/(f*C)
+  variables:
+    Vr:
+      quantity: voltage
+      unit: V
+    I:
+      quantity: current
+      unit: A
+    f:
+      quantity: frequency
+      unit: Hz
+      min: 0.0
+    C:
+      quantity: capacitance
+      unit: F
+      min: 0.0
+  tests:
+  - solve: Vr
+    input:
+      I: 1
+      f: 100
+      C: 0.001
+    expect:
+      Vr: 10
+    tolerance: 1.0e-09
+  tier: specialist
+  kind: calculator
+- id: electronics.adc_lsb
+  name_pl: 'ADC: krok napięcia (LSB) = Vref / 2^n'
+  category: electronics
+  tags:
+  - adc
+  forms:
+    Vlsb: Vref/(2^n)
+  variables:
+    Vlsb:
+      quantity: voltage
+      unit: V
+    Vref:
+      quantity: voltage
+      unit: V
+    n:
+      quantity: bits
+      unit: '1'
+      min: 1.0
+  tests:
+  - solve: Vlsb
+    input:
+      Vref: 3.3
+      n: 10
+    expect:
+      Vlsb: 0.00322265625
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: electronics.rc_time_to_1tau
+  name_pl: 'RC: czas 1*tau'
+  category: electronics
+  tags:
+  - rc
+  forms:
+    t: 1*tau
+  variables:
+    t:
+      quantity: time
+      unit: s
+      min: 0.0
+    tau:
+      quantity: time
+      unit: s
+      min: 0.0
+  tests:
+  - solve: t
+    input:
+      tau: 0.1
+    expect:
+      t: 0.1
+  tier: specialist
+  kind: calculator
+- id: electronics.rc_time_to_2tau
+  name_pl: 'RC: czas 2*tau'
+  category: electronics
+  tags:
+  - rc
+  forms:
+    t: 2*tau
+  variables:
+    t:
+      quantity: time
+      unit: s
+      min: 0.0
+    tau:
+      quantity: time
+      unit: s
+      min: 0.0
+  tests:
+  - solve: t
+    input:
+      tau: 0.1
+    expect:
+      t: 0.2
+  tier: specialist
+  kind: calculator
+- id: electronics.rc_time_to_3tau
+  name_pl: 'RC: czas 3*tau'
+  category: electronics
+  tags:
+  - rc
+  forms:
+    t: 3*tau
+  variables:
+    t:
+      quantity: time
+      unit: s
+      min: 0.0
+    tau:
+      quantity: time
+      unit: s
+      min: 0.0
+  tests:
+  - solve: t
+    input:
+      tau: 0.1
+    expect:
+      t: 0.30000000000000004
+  tier: specialist
+  kind: calculator
+- id: electronics.rc_time_to_5tau
+  name_pl: 'RC: czas 5*tau'
+  category: electronics
+  tags:
+  - rc
+  forms:
+    t: 5*tau
+  variables:
+    t:
+      quantity: time
+      unit: s
+      min: 0.0
+    tau:
+      quantity: time
+      unit: s
+      min: 0.0
+  tests:
+  - solve: t
+    input:
+      tau: 0.1
+    expect:
+      t: 0.5
+  tier: specialist
+  kind: calculator
+- id: electronics.rc_time_to_10tau
+  name_pl: 'RC: czas 10*tau'
+  category: electronics
+  tags:
+  - rc
+  forms:
+    t: 10*tau
+  variables:
+    t:
+      quantity: time
+      unit: s
+      min: 0.0
+    tau:
+      quantity: time
+      unit: s
+      min: 0.0
+  tests:
+  - solve: t
+    input:
+      tau: 0.1
+    expect:
+      t: 1.0
+  tier: specialist
+  kind: calculator

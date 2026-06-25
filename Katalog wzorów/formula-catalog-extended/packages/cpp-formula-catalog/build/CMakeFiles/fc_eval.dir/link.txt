@@ -1,0 +1,1 @@
+/usr/bin/c++ CMakeFiles/fc_eval.dir/examples/cli.cpp.o -o fc_eval  libformula_catalog.a 

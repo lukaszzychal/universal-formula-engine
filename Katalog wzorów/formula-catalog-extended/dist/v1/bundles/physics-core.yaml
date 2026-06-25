@@ -1,0 +1,2169 @@
+format_version: 1
+catalog_version: 1.4.0
+bundle_version: 1.4.0
+namespace: physics
+min_engine_version: 0.2.0
+formulas:
+- id: physics.constants_g
+  name_pl: Przyspieszenie ziemskie g
+  category: physics
+  tags:
+  - constants
+  forms:
+    g: g
+  variables:
+    g:
+      quantity: acceleration
+      unit: m/s^2
+      const: true
+      value: 9.80665
+  tests:
+  - solve: g
+    input: {}
+    expect:
+      g: 9.80665
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: physics.constants_G
+  name_pl: Stała grawitacji G
+  category: physics
+  tags:
+  - constants
+  forms:
+    G: G
+  variables:
+    G:
+      quantity: constant
+      unit: '1'
+      const: true
+      value: 6.6743e-11
+  tests:
+  - solve: G
+    input: {}
+    expect:
+      G: 6.6743e-11
+    tolerance: 1.0e-20
+  tier: specialist
+  kind: calculator
+- id: physics.kinematics.v
+  name_pl: 'Prędkość: v = s/t'
+  category: physics
+  tags:
+  - kinematics
+  forms:
+    v: s/t
+    s: v*t
+    t: s/v
+  variables:
+    v:
+      quantity: velocity
+      unit: m/s
+    s:
+      quantity: length
+      unit: m
+      min: 0.0
+    t:
+      quantity: time
+      unit: s
+      min: 0.0
+  tests:
+  - solve: v
+    input:
+      s: 100
+      t: 20
+    expect:
+      v: 5
+  tier: specialist
+  kind: calculator
+  requires:
+    v:
+    - s
+    - t
+  outputs:
+  - v
+- id: physics.kinematics.acceleration
+  name_pl: 'Przyspieszenie: a = (v - v0)/t'
+  category: physics
+  tags:
+  - kinematics
+  forms:
+    a: (v - v0)/t
+    v: v0 + a*t
+    v0: v - a*t
+  variables:
+    a:
+      quantity: acceleration
+      unit: m/s^2
+    v:
+      quantity: velocity
+      unit: m/s
+    v0:
+      quantity: velocity
+      unit: m/s
+    t:
+      quantity: time
+      unit: s
+      min: 0.0
+  tests:
+  - solve: a
+    input:
+      v: 10
+      v0: 0
+      t: 2
+    expect:
+      a: 5
+  tier: specialist
+  kind: calculator
+- id: physics.kinematics.displacement_constant_a
+  name_pl: 'Droga przy stałym a: s = v0 t + 1/2 a t^2'
+  category: physics
+  tags:
+  - kinematics
+  forms:
+    s: v0*t + 0.5*a*t^2
+  variables:
+    s:
+      quantity: length
+      unit: m
+    v0:
+      quantity: velocity
+      unit: m/s
+    a:
+      quantity: acceleration
+      unit: m/s^2
+    t:
+      quantity: time
+      unit: s
+      min: 0.0
+  tests:
+  - solve: s
+    input:
+      v0: 0
+      a: 2
+      t: 3
+    expect:
+      s: 9
+  tier: specialist
+  kind: calculator
+- id: physics.kinematics.v2_relation
+  name_pl: 'Zależność: v^2 = v0^2 + 2 a s'
+  category: physics
+  tags:
+  - kinematics
+  forms:
+    v: sqrt(v0^2 + 2*a*s)
+    s: (v^2 - v0^2)/(2*a)
+  variables:
+    v:
+      quantity: velocity
+      unit: m/s
+    v0:
+      quantity: velocity
+      unit: m/s
+    a:
+      quantity: acceleration
+      unit: m/s^2
+    s:
+      quantity: length
+      unit: m
+  tests:
+  - solve: v
+    input:
+      v0: 0
+      a: 2
+      s: 8
+    expect:
+      v: 5.656854249492381
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: physics.dynamics.newton2
+  name_pl: 'II zasada Newtona: F = m a'
+  category: physics
+  tags:
+  - dynamics
+  forms:
+    F: m*a
+    m: F/a
+    a: F/m
+  variables:
+    F:
+      quantity: force
+      unit: N
+    m:
+      quantity: mass
+      unit: kg
+      min: 0.0
+    a:
+      quantity: acceleration
+      unit: m/s^2
+  tests:
+  - solve: F
+    input:
+      m: 10
+      a: 2
+    expect:
+      F: 20
+  tier: specialist
+  kind: calculator
+- id: physics.dynamics.momentum
+  name_pl: 'Pęd: p = m v'
+  category: physics
+  tags:
+  - dynamics
+  forms:
+    p: m*v
+    m: p/v
+    v: p/m
+  variables:
+    p:
+      quantity: momentum
+      unit: '1'
+    m:
+      quantity: mass
+      unit: kg
+      min: 0.0
+    v:
+      quantity: velocity
+      unit: m/s
+  tests:
+  - solve: p
+    input:
+      m: 2
+      v: 3
+    expect:
+      p: 6
+  tier: specialist
+  kind: calculator
+- id: physics.dynamics.impulse
+  name_pl: 'Impuls: J = F t'
+  category: physics
+  tags:
+  - dynamics
+  forms:
+    J: F*t
+    F: J/t
+    t: J/F
+  variables:
+    J:
+      quantity: impulse
+      unit: '1'
+    F:
+      quantity: force
+      unit: N
+    t:
+      quantity: time
+      unit: s
+      min: 0.0
+  tests:
+  - solve: J
+    input:
+      F: 10
+      t: 3
+    expect:
+      J: 30
+  tier: specialist
+  kind: calculator
+- id: physics.energy.work
+  name_pl: 'Praca: W = F d cos(theta)'
+  category: physics
+  tags:
+  - energy
+  forms:
+    W: F*d*cos(theta)
+  variables:
+    W:
+      quantity: energy
+      unit: J
+    F:
+      quantity: force
+      unit: N
+    d:
+      quantity: length
+      unit: m
+    theta:
+      quantity: angle
+      unit: rad
+  tests:
+  - solve: W
+    input:
+      F: 10
+      d: 2
+      theta: 0
+    expect:
+      W: 20
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: physics.energy.kinetic
+  name_pl: 'Energia kinetyczna: Ek = 1/2 m v^2'
+  category: physics
+  tags:
+  - energy
+  forms:
+    Ek: 0.5*m*v^2
+    v: sqrt(2*Ek/m)
+  variables:
+    Ek:
+      quantity: energy
+      unit: J
+      min: 0.0
+    m:
+      quantity: mass
+      unit: kg
+      min: 0.0
+    v:
+      quantity: velocity
+      unit: m/s
+  tests:
+  - solve: Ek
+    input:
+      m: 2
+      v: 3
+    expect:
+      Ek: 9
+  tier: specialist
+  kind: calculator
+  requires:
+    E:
+    - m
+    - v
+  outputs:
+  - E
+- id: physics.energy.potential_gravity
+  name_pl: 'Energia potencjalna grawitacji: Ep = m g h'
+  category: physics
+  tags:
+  - energy
+  - gravity
+  forms:
+    Ep: m*g*h
+  variables:
+    Ep:
+      quantity: energy
+      unit: J
+    m:
+      quantity: mass
+      unit: kg
+      min: 0.0
+    g:
+      quantity: acceleration
+      unit: m/s^2
+      const: true
+      value: 9.80665
+    h:
+      quantity: length
+      unit: m
+  tests:
+  - solve: Ep
+    input:
+      m: 2
+      g: 9.80665
+      h: 5
+    expect:
+      Ep: 98.06649999999999
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: physics.energy.power
+  name_pl: 'Moc: P = W/t'
+  category: physics
+  tags:
+  - energy
+  forms:
+    P: W/t
+    W: P*t
+    t: W/P
+  variables:
+    P:
+      quantity: power
+      unit: W
+    W:
+      quantity: energy
+      unit: J
+    t:
+      quantity: time
+      unit: s
+      min: 0.0
+  tests:
+  - solve: P
+    input:
+      W: 100
+      t: 10
+    expect:
+      P: 10
+  tier: specialist
+  kind: calculator
+- id: physics.springs.hooke
+  name_pl: 'Prawo Hooke''a: F = k x'
+  category: physics
+  tags:
+  - springs
+  forms:
+    F: k*x
+    k: F/x
+    x: F/k
+  variables:
+    F:
+      quantity: force
+      unit: N
+    k:
+      quantity: spring_constant
+      unit: '1'
+      min: 0.0
+    x:
+      quantity: length
+      unit: m
+  tests:
+  - solve: F
+    input:
+      k: 100
+      x: 0.1
+    expect:
+      F: 10
+  tier: specialist
+  kind: calculator
+- id: physics.springs.energy
+  name_pl: 'Energia sprężyny: E = 1/2 k x^2'
+  category: physics
+  tags:
+  - springs
+  - energy
+  forms:
+    E: 0.5*k*x^2
+  variables:
+    E:
+      quantity: energy
+      unit: J
+      min: 0.0
+    k:
+      quantity: spring_constant
+      unit: '1'
+      min: 0.0
+    x:
+      quantity: length
+      unit: m
+  tests:
+  - solve: E
+    input:
+      k: 100
+      x: 0.1
+    expect:
+      E: 0.5
+  tier: specialist
+  kind: calculator
+- id: physics.circular.omega_from_f
+  name_pl: 'Prędkość kątowa: omega = 2 pi f'
+  category: physics
+  tags:
+  - circular
+  - waves
+  forms:
+    omega: 2*pi*f
+    f: omega/(2*pi)
+  variables:
+    omega:
+      quantity: angular_velocity
+      unit: rad/s
+    f:
+      quantity: frequency
+      unit: Hz
+      min: 0.0
+    pi:
+      quantity: constant
+      unit: '1'
+      const: true
+      value: 3.141592653589793
+  tests:
+  - solve: omega
+    input:
+      f: 1
+      pi: 3.141592653589793
+    expect:
+      omega: 6.283185307179586
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: physics.circular.v_from_omega_r
+  name_pl: 'Prędkość liniowa: v = omega r'
+  category: physics
+  tags:
+  - circular
+  forms:
+    v: omega*r
+  variables:
+    v:
+      quantity: velocity
+      unit: m/s
+    omega:
+      quantity: angular_velocity
+      unit: rad/s
+    r:
+      quantity: length
+      unit: m
+      min: 0.0
+  tests:
+  - solve: v
+    input:
+      omega: 2
+      r: 3
+    expect:
+      v: 6
+  tier: specialist
+  kind: calculator
+- id: physics.circular.centripetal_acc
+  name_pl: 'Przyspieszenie dośrodkowe: a = v^2 / r'
+  category: physics
+  tags:
+  - circular
+  forms:
+    a: v^2/r
+  variables:
+    a:
+      quantity: acceleration
+      unit: m/s^2
+    v:
+      quantity: velocity
+      unit: m/s
+    r:
+      quantity: length
+      unit: m
+      min: 0.0
+  tests:
+  - solve: a
+    input:
+      v: 10
+      r: 5
+    expect:
+      a: 20
+  tier: specialist
+  kind: calculator
+- id: physics.waves.speed
+  name_pl: 'Prędkość fali: v = f lambda'
+  category: physics
+  tags:
+  - waves
+  forms:
+    v: f*lam
+    f: v/lam
+    lam: v/f
+  variables:
+    v:
+      quantity: velocity
+      unit: m/s
+    f:
+      quantity: frequency
+      unit: Hz
+      min: 0.0
+    lam:
+      quantity: length
+      unit: m
+      min: 0.0
+  tests:
+  - solve: v
+    input:
+      f: 2
+      lam: 3
+    expect:
+      v: 6
+  tier: specialist
+  kind: calculator
+- id: physics.gravity.universal_gravitation
+  name_pl: Prawo powszechnego ciążenia
+  category: physics
+  tags:
+  - gravity
+  forms:
+    F: G*m1*m2/r^2
+  variables:
+    F:
+      quantity: force
+      unit: N
+    G:
+      quantity: constant
+      unit: '1'
+      const: true
+      value: 6.6743e-11
+    m1:
+      quantity: mass
+      unit: kg
+      min: 0.0
+    m2:
+      quantity: mass
+      unit: kg
+      min: 0.0
+    r:
+      quantity: length
+      unit: m
+      min: 0.0
+  tests:
+  - solve: F
+    input:
+      G: 6.6743e-11
+      m1: 1
+      m2: 1
+      r: 1
+    expect:
+      F: 6.6743e-11
+    tolerance: 1.0e-20
+  tier: specialist
+  kind: calculator
+- id: physics.fluids.pressure
+  name_pl: 'Ciśnienie: p = F/A'
+  category: physics
+  tags:
+  - fluids
+  forms:
+    p: F/A
+  variables:
+    p:
+      quantity: pressure
+      unit: Pa
+      min: 0.0
+    F:
+      quantity: force
+      unit: N
+    A:
+      quantity: area
+      unit: m^2
+      min: 0.0
+  tests:
+  - solve: p
+    input:
+      F: 100
+      A: 2
+    expect:
+      p: 50
+  tier: specialist
+  kind: calculator
+- id: physics.fluids.density
+  name_pl: 'Gęstość: rho = m/V'
+  category: physics
+  tags:
+  - fluids
+  forms:
+    rho: m/V
+  variables:
+    rho:
+      quantity: density
+      unit: '1'
+      min: 0.0
+    m:
+      quantity: mass
+      unit: kg
+      min: 0.0
+    V:
+      quantity: volume
+      unit: m^3
+      min: 0.0
+  tests:
+  - solve: rho
+    input:
+      m: 2
+      V: 1
+    expect:
+      rho: 2
+  tier: specialist
+  kind: calculator
+- id: physics.fluids.hydrostatic_pressure
+  name_pl: 'Ciśnienie hydrostatyczne: p = rho g h'
+  category: physics
+  tags:
+  - fluids
+  forms:
+    p: rho*g*h
+  variables:
+    p:
+      quantity: pressure
+      unit: Pa
+    rho:
+      quantity: density
+      unit: '1'
+      min: 0.0
+    g:
+      quantity: acceleration
+      unit: m/s^2
+      const: true
+      value: 9.80665
+    h:
+      quantity: length
+      unit: m
+      min: 0.0
+  tests:
+  - solve: p
+    input:
+      rho: 1000
+      g: 9.80665
+      h: 2
+    expect:
+      p: 19613.3
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: physics.thermo.ideal_gas_pressure
+  name_pl: 'Gaz doskonały: p = n R T / V'
+  category: physics
+  tags:
+  - thermodynamics
+  forms:
+    p: n*R*T/V
+  variables:
+    p:
+      quantity: pressure
+      unit: Pa
+    n:
+      quantity: amount_of_substance
+      unit: mol
+      min: 0.0
+    R:
+      quantity: gas_constant
+      unit: J/(mol*K)
+      const: true
+      value: 8.314462618
+    T:
+      quantity: temperature
+      unit: K
+      min: 0.0
+    V:
+      quantity: volume
+      unit: m^3
+      min: 0.0
+  tests:
+  - solve: p
+    input:
+      n: 1
+      R: 8.314462618
+      T: 300
+      V: 0.01
+    expect:
+      p: 249433.87854
+    tolerance: 1.0e-06
+  tier: specialist
+  kind: calculator
+- id: physics.thermo.heat
+  name_pl: 'Ciepło: Q = m c dT'
+  category: physics
+  tags:
+  - thermodynamics
+  forms:
+    Q: m*c*dT
+  variables:
+    Q:
+      quantity: energy
+      unit: J
+    m:
+      quantity: mass
+      unit: kg
+      min: 0.0
+    c:
+      quantity: specific_heat
+      unit: '1'
+      min: 0.0
+    dT:
+      quantity: temperature_diff
+      unit: K
+  tests:
+  - solve: Q
+    input:
+      m: 2
+      c: 1000
+      dT: 10
+    expect:
+      Q: 20000
+  tier: specialist
+  kind: calculator
+- id: physics.optics.lens
+  name_pl: 'Równanie soczewki: 1/f = 1/do + 1/di'
+  category: physics
+  tags:
+  - optics
+  forms:
+    f: 1/(1/do + 1/di)
+    di: 1/(1/f - 1/do)
+  variables:
+    f:
+      quantity: length
+      unit: m
+    do:
+      quantity: length
+      unit: m
+    di:
+      quantity: length
+      unit: m
+  tests:
+  - solve: f
+    input:
+      do: 0.3
+      di: 0.6
+    expect:
+      f: 0.2
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+  requires:
+    f:
+    - di
+    - do
+    do:
+    - di
+    - f
+    di:
+    - do
+    - f
+  outputs:
+  - di
+  - do
+  - f
+- id: physics.optics.snell
+  name_pl: 'Prawo Snelliusa: n1 sin(t1) = n2 sin(t2)'
+  category: physics
+  tags:
+  - optics
+  forms:
+    t2: asin(n1*sin(t1)/n2)
+  variables:
+    t2:
+      quantity: angle
+      unit: rad
+    n1:
+      quantity: value
+      unit: '1'
+      min: 0.0
+    n2:
+      quantity: value
+      unit: '1'
+      min: 0.0
+    t1:
+      quantity: angle
+      unit: rad
+  tests:
+  - solve: t2
+    input:
+      n1: 1
+      n2: 1.5
+      t1: 0.5235987755982988
+    expect:
+      t2: 0.3398369094541219
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: physics.utility.avg_velocity
+  name_pl: 'Średnia prędkość: v_avg = (v0+v)/2'
+  category: physics
+  tags:
+  - utility
+  forms:
+    vavg: (v0+v)/2
+  variables:
+    vavg:
+      quantity: velocity
+      unit: m/s
+    v0:
+      quantity: velocity
+      unit: m/s
+    v:
+      quantity: velocity
+      unit: m/s
+  tests:
+  - solve: vavg
+    input:
+      v0: 2
+      v: 6
+    expect:
+      vavg: 4
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: physics.utility.freefall_time
+  name_pl: 'Czas spadania: t = sqrt(2h/g)'
+  category: physics
+  tags:
+  - utility
+  forms:
+    t: sqrt(2*h/g)
+  variables:
+    t:
+      quantity: time
+      unit: s
+    h:
+      quantity: length
+      unit: m
+      min: 0.0
+    g:
+      quantity: acceleration
+      unit: m/s^2
+      const: true
+      value: 9.80665
+  tests:
+  - solve: t
+    input:
+      h: 4
+      g: 9.80665
+    expect:
+      t: 0.9032015115035751
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: physics.utility.freefall_speed
+  name_pl: 'Prędkość spadania: v = sqrt(2gh)'
+  category: physics
+  tags:
+  - utility
+  forms:
+    v: sqrt(2*g*h)
+  variables:
+    v:
+      quantity: velocity
+      unit: m/s
+    g:
+      quantity: acceleration
+      unit: m/s^2
+      const: true
+      value: 9.80665
+    h:
+      quantity: length
+      unit: m
+      min: 0.0
+  tests:
+  - solve: v
+    input:
+      g: 9.80665
+      h: 5
+    expect:
+      v: 9.90285312422637
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: physics.rotation.torque
+  name_pl: 'Moment siły: tau = r F sin(theta)'
+  category: physics
+  tags:
+  - rotation
+  forms:
+    tau: r*F*sin(theta)
+  variables:
+    tau:
+      quantity: torque
+      unit: '1'
+    r:
+      quantity: length
+      unit: m
+    F:
+      quantity: force
+      unit: N
+    theta:
+      quantity: angle
+      unit: '1'
+  tests:
+  - solve: tau
+    input:
+      r: 2
+      F: 10
+      theta: 1.5707963267948966
+    expect:
+      tau: 20
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: physics.rotation.angular_momentum
+  name_pl: 'Moment pędu: L = I omega'
+  category: physics
+  tags:
+  - rotation
+  forms:
+    L: I*omega
+  variables:
+    L:
+      quantity: angular_momentum
+      unit: '1'
+    I:
+      quantity: moment_of_inertia
+      unit: '1'
+    omega:
+      quantity: angular_velocity
+      unit: '1'
+  tests:
+  - solve: L
+    input:
+      I: 2
+      omega: 3
+    expect:
+      L: 6
+  tier: specialist
+  kind: calculator
+- id: physics.rotation.rot_kinetic_energy
+  name_pl: 'Energia kinetyczna obrotu: E = 1/2 I omega^2'
+  category: physics
+  tags:
+  - rotation
+  forms:
+    E: 0.5*I*omega^2
+  variables:
+    E:
+      quantity: energy
+      unit: J
+    I:
+      quantity: moment_of_inertia
+      unit: '1'
+    omega:
+      quantity: angular_velocity
+      unit: '1'
+  tests:
+  - solve: E
+    input:
+      I: 2
+      omega: 3
+    expect:
+      E: 9
+  tier: specialist
+  kind: calculator
+- id: physics.rotation.moment_inertia_disk
+  name_pl: 'Moment bezwładności tarczy: I = 1/2 m r^2'
+  category: physics
+  tags:
+  - rotation
+  forms:
+    I: 0.5*m*r^2
+  variables:
+    I:
+      quantity: moment_of_inertia
+      unit: '1'
+    m:
+      quantity: mass
+      unit: kg
+    r:
+      quantity: length
+      unit: m
+  tests:
+  - solve: I
+    input:
+      m: 2
+      r: 3
+    expect:
+      I: 9
+  tier: specialist
+  kind: calculator
+- id: physics.rotation.moment_inertia_rod_center
+  name_pl: 'Moment bezwładności pręta (środek): I = 1/12 m L^2'
+  category: physics
+  tags:
+  - rotation
+  forms:
+    I: (1/12)*m*L^2
+  variables:
+    I:
+      quantity: moment_of_inertia
+      unit: '1'
+    m:
+      quantity: mass
+      unit: kg
+    L:
+      quantity: length
+      unit: m
+  tests:
+  - solve: I
+    input:
+      m: 3
+      L: 2
+    expect:
+      I: 1.0
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: physics.fluids.continuity
+  name_pl: 'Równanie ciągłości: A1 v1 = A2 v2'
+  category: physics
+  tags:
+  - fluids
+  forms:
+    v2: A1*v1/A2
+    A2: A1*v1/v2
+  variables:
+    v2:
+      quantity: velocity
+      unit: m/s
+    A1:
+      quantity: area
+      unit: m^2
+      min: 0.0
+    v1:
+      quantity: velocity
+      unit: m/s
+    A2:
+      quantity: area
+      unit: m^2
+      min: 0.0
+  tests:
+  - solve: v2
+    input:
+      A1: 2
+      v1: 3
+      A2: 6
+    expect:
+      v2: 1
+  tier: specialist
+  kind: calculator
+- id: physics.fluids.bernoully_pressure_change
+  name_pl: 'Bernoulli: delta_p = 0.5 rho (v2^2 - v1^2)'
+  category: physics
+  tags:
+  - fluids
+  forms:
+    dp: 0.5*rho*(v2^2 - v1^2)
+  variables:
+    dp:
+      quantity: pressure
+      unit: Pa
+    rho:
+      quantity: density
+      unit: '1'
+      min: 0.0
+    v1:
+      quantity: velocity
+      unit: m/s
+    v2:
+      quantity: velocity
+      unit: m/s
+  tests:
+  - solve: dp
+    input:
+      rho: 1000
+      v1: 1
+      v2: 3
+    expect:
+      dp: 4000.0
+  tier: specialist
+  kind: calculator
+- id: physics.electric.charge_from_current
+  name_pl: 'Ładunek: Q = I t'
+  category: physics
+  tags:
+  - electricity
+  forms:
+    Q: I*t
+  variables:
+    Q:
+      quantity: charge
+      unit: Coul
+    I:
+      quantity: current
+      unit: A
+    t:
+      quantity: time
+      unit: s
+      min: 0.0
+  tests:
+  - solve: Q
+    input:
+      I: 2
+      t: 3
+    expect:
+      Q: 6
+  tier: specialist
+  kind: calculator
+- id: physics.electric.coulombs_law
+  name_pl: 'Prawo Coulomba: F = k q1 q2 / r^2'
+  category: physics
+  tags:
+  - electricity
+  forms:
+    F: k*q1*q2/r^2
+  variables:
+    F:
+      quantity: force
+      unit: N
+    k:
+      quantity: constant
+      unit: '1'
+      const: true
+      value: 8987551792.3
+    q1:
+      quantity: charge
+      unit: Coul
+    q2:
+      quantity: charge
+      unit: Coul
+    r:
+      quantity: length
+      unit: m
+      min: 0.0
+  tests:
+  - solve: F
+    input:
+      k: 8987551792.3
+      q1: 1.0e-06
+      q2: 1.0e-06
+      r: 1
+    expect:
+      F: 0.0089875517923
+    tolerance: 1.0e-06
+  tier: specialist
+  kind: calculator
+- id: physics.electric.capacitor_energy
+  name_pl: 'Energia w kondensatorze: E = 1/2 C V^2'
+  category: physics
+  tags:
+  - electricity
+  - energy
+  forms:
+    E: 0.5*C*V^2
+  variables:
+    E:
+      quantity: energy
+      unit: J
+    C:
+      quantity: capacitance
+      unit: F
+      min: 0.0
+    V:
+      quantity: voltage
+      unit: V
+  tests:
+  - solve: E
+    input:
+      C: 1.0e-06
+      V: 10
+    expect:
+      E: 4.9999999999999996e-05
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: physics.thermo.isothermal_work
+  name_pl: 'Praca izotermiczna gazu doskonałego: W = n R T ln(V2/V1)'
+  category: physics
+  tags:
+  - thermodynamics
+  forms:
+    W: n*R*T*ln(V2/V1)
+  variables:
+    W:
+      quantity: energy
+      unit: J
+    n:
+      quantity: amount_of_substance
+      unit: mol
+      min: 0.0
+    R:
+      quantity: gas_constant
+      unit: J/(mol*K)
+      const: true
+      value: 8.314462618
+    T:
+      quantity: temperature
+      unit: K
+      min: 0.0
+    V1:
+      quantity: volume
+      unit: m^3
+      min: 0.0
+    V2:
+      quantity: volume
+      unit: m^3
+      min: 0.0
+  tests:
+  - solve: W
+    input:
+      n: 1
+      R: 8.314462618
+      T: 300
+      V1: 0.01
+      V2: 0.02
+    expect:
+      W: 1728.9438964613287
+    tolerance: 1.0e-06
+  tier: specialist
+  kind: calculator
+- id: physics.kinematics.projectile_range
+  name_pl: 'Zasięg rzutu (bez oporów): R = v^2 sin(2theta)/g'
+  category: physics
+  tags:
+  - kinematics
+  forms:
+    R: v^2*sin(2*theta)/g
+  variables:
+    R:
+      quantity: length
+      unit: m
+    v:
+      quantity: velocity
+      unit: m/s
+    theta:
+      quantity: angle
+      unit: rad
+    g:
+      quantity: acceleration
+      unit: m/s^2
+  tests:
+  - solve: R
+    input:
+      v: 10
+      theta: 0.7853981633974483
+      g: 9.80665
+    expect:
+      R: 10.197162129779283
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: physics.kinematics.projectile_time
+  name_pl: 'Czas lotu rzutu: T = 2 v sin(theta)/g'
+  category: physics
+  tags:
+  - kinematics
+  forms:
+    T: 2*v*sin(theta)/g
+  variables:
+    T:
+      quantity: time
+      unit: s
+    v:
+      quantity: velocity
+      unit: m/s
+    theta:
+      quantity: angle
+      unit: rad
+    g:
+      quantity: acceleration
+      unit: m/s^2
+  tests:
+  - solve: T
+    input:
+      v: 10
+      theta: 0.5235987755982988
+      g: 9.80665
+    expect:
+      T: 1.019716212977928
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: physics.kinematics.projectile_max_height
+  name_pl: 'Maks. wysokość: H = v^2 sin^2(theta)/(2g)'
+  category: physics
+  tags:
+  - kinematics
+  forms:
+    H: v^2*(sin(theta)^2)/(2*g)
+  variables:
+    H:
+      quantity: length
+      unit: m
+    v:
+      quantity: velocity
+      unit: m/s
+    theta:
+      quantity: angle
+      unit: rad
+    g:
+      quantity: acceleration
+      unit: m/s^2
+  tests:
+  - solve: H
+    input:
+      v: 10
+      theta: 0.5235987755982988
+      g: 9.80665
+    expect:
+      H: 1.27464526622241
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: physics.waves.period
+  name_pl: 'Okres fali: T = 1/f'
+  category: physics
+  tags:
+  - waves
+  forms:
+    T: 1/f
+  variables:
+    T:
+      quantity: time
+      unit: s
+    f:
+      quantity: frequency
+      unit: Hz
+  tests:
+  - solve: T
+    input:
+      f: 2
+    expect:
+      T: 0.5
+  tier: specialist
+  kind: calculator
+- id: physics.waves.angular_frequency
+  name_pl: 'Częstość kołowa: w = 2 pi f'
+  category: physics
+  tags:
+  - waves
+  forms:
+    w: 2*pi*f
+  variables:
+    w:
+      quantity: angular_frequency
+      unit: '1'
+    pi:
+      quantity: constant
+      unit: '1'
+      const: true
+      value: 3.141592653589793
+    f:
+      quantity: frequency
+      unit: Hz
+  tests:
+  - solve: w
+    input:
+      f: 1
+      pi: 3.141592653589793
+    expect:
+      w: 6.283185307179586
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: physics.optics.magnification
+  name_pl: 'Powiększenie: M = -di/do'
+  category: physics
+  tags:
+  - optics
+  forms:
+    M: -di/do
+  variables:
+    M:
+      quantity: value
+      unit: '1'
+    di:
+      quantity: length
+      unit: m
+    do:
+      quantity: length
+      unit: m
+  tests:
+  - solve: M
+    input:
+      di: 0.2
+      do: 0.1
+    expect:
+      M: -2
+  tier: specialist
+  kind: calculator
+- id: physics.optics.reflection
+  name_pl: 'Prawo odbicia: theta_r = theta_i'
+  category: physics
+  tags:
+  - optics
+  forms:
+    theta_r: theta_i
+  variables:
+    theta_r:
+      quantity: angle
+      unit: rad
+    theta_i:
+      quantity: angle
+      unit: rad
+  tests:
+  - solve: theta_r
+    input:
+      theta_i: 0.5235987755982988
+    expect:
+      theta_r: 0.5235987755982988
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: physics.thermo.linear_expansion
+  name_pl: 'Wydłużenie cieplne: dL = alpha L dT'
+  category: physics
+  tags:
+  - thermo
+  forms:
+    dL: alpha*L*dT
+  variables:
+    dL:
+      quantity: length
+      unit: m
+    alpha:
+      quantity: value
+      unit: '1'
+    L:
+      quantity: length
+      unit: m
+    dT:
+      quantity: temperature_diff
+      unit: K
+  tests:
+  - solve: dL
+    input:
+      alpha: 1.0e-05
+      L: 2
+      dT: 100
+    expect:
+      dL: 0.002
+  tier: specialist
+  kind: calculator
+- id: physics.thermo.efficiency
+  name_pl: 'Sprawność: eta = W_out / Q_in'
+  category: physics
+  tags:
+  - thermo
+  forms:
+    eta: Wout/Qin
+  variables:
+    eta:
+      quantity: value
+      unit: '1'
+    Wout:
+      quantity: energy
+      unit: J
+    Qin:
+      quantity: energy
+      unit: J
+  tests:
+  - solve: eta
+    input:
+      Wout: 40
+      Qin: 100
+    expect:
+      eta: 0.4
+  tier: specialist
+  kind: calculator
+- id: physics.electric.voltage
+  name_pl: 'Napięcie: V = W/Q'
+  category: physics
+  tags:
+  - electric
+  forms:
+    V: W/Q
+  variables:
+    V:
+      quantity: voltage
+      unit: V
+    W:
+      quantity: energy
+      unit: J
+    Q:
+      quantity: charge
+      unit: Coul
+  tests:
+  - solve: V
+    input:
+      W: 10
+      Q: 2
+    expect:
+      V: 5
+  tier: specialist
+  kind: calculator
+- id: physics.electric.electric_power
+  name_pl: 'Moc elektryczna: P = V I'
+  category: physics
+  tags:
+  - electric
+  forms:
+    P: V*I
+  variables:
+    P:
+      quantity: power
+      unit: W
+    V:
+      quantity: voltage
+      unit: V
+    I:
+      quantity: current
+      unit: A
+  tests:
+  - solve: P
+    input:
+      V: 12
+      I: 2
+    expect:
+      P: 24
+  tier: specialist
+  kind: calculator
+- id: physics.modern.photon_energy
+  name_pl: 'Energia fotonu: E = h f'
+  category: physics
+  tags:
+  - modern
+  forms:
+    E: h*f
+  variables:
+    E:
+      quantity: energy
+      unit: J
+    h:
+      quantity: constant
+      unit: '1'
+      const: true
+      value: 6.62607015e-34
+    f:
+      quantity: frequency
+      unit: Hz
+  tests:
+  - solve: E
+    input:
+      h: 6.62607015e-34
+      f: 100000000000000.0
+    expect:
+      E: 6.62607015e-20
+    tolerance: 1.0e-30
+  tier: specialist
+  kind: calculator
+- id: physics.modern.light_speed
+  name_pl: Prędkość światła c
+  category: physics
+  tags:
+  - modern
+  forms:
+    c: c
+  variables:
+    c:
+      quantity: velocity
+      unit: m/s
+      const: true
+      value: 299792458.0
+  tests:
+  - solve: c
+    input: {}
+    expect:
+      c: 299792458.0
+    tolerance: 1.0e-06
+  tier: specialist
+  kind: calculator
+- id: physics.mechanics.friction
+  name_pl: 'Siła tarcia: Ff = mu N'
+  category: physics
+  tags:
+  - mechanics
+  forms:
+    Ff: mu*N
+  variables:
+    Ff:
+      quantity: force
+      unit: N
+    mu:
+      quantity: value
+      unit: '1'
+    N:
+      quantity: force
+      unit: N
+  tests:
+  - solve: Ff
+    input:
+      mu: 0.2
+      N: 100
+    expect:
+      Ff: 20
+  tier: specialist
+  kind: calculator
+- id: physics.mechanics.weight
+  name_pl: 'Ciężar: Fg = m g'
+  category: physics
+  tags:
+  - mechanics
+  forms:
+    Fg: m*g
+  variables:
+    Fg:
+      quantity: force
+      unit: N
+    m:
+      quantity: mass
+      unit: kg
+    g:
+      quantity: acceleration
+      unit: m/s^2
+      const: true
+      value: 9.80665
+  tests:
+  - solve: Fg
+    input:
+      m: 2
+      g: 9.80665
+    expect:
+      Fg: 19.6133
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: physics.mechanics.incline_component
+  name_pl: 'Składowa ciężaru na równi: F = m g sin(theta)'
+  category: physics
+  tags:
+  - mechanics
+  forms:
+    F: m*g*sin(theta)
+  variables:
+    F:
+      quantity: force
+      unit: N
+    m:
+      quantity: mass
+      unit: kg
+    g:
+      quantity: acceleration
+      unit: m/s^2
+      const: true
+      value: 9.80665
+    theta:
+      quantity: angle
+      unit: rad
+  tests:
+  - solve: F
+    input:
+      m: 2
+      g: 9.80665
+      theta: 0.5235987755982988
+    expect:
+      F: 9.806649999999998
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: physics.mechanics.pressure_from_density
+  name_pl: 'Ciśnienie dynamiczne: q = 1/2 rho v^2'
+  category: physics
+  tags:
+  - mechanics
+  forms:
+    q: 0.5*rho*v^2
+  variables:
+    q:
+      quantity: pressure
+      unit: Pa
+    rho:
+      quantity: density
+      unit: '1'
+    v:
+      quantity: velocity
+      unit: m/s
+  tests:
+  - solve: q
+    input:
+      rho: 1.2
+      v: 10
+    expect:
+      q: 60.0
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: physics.optics.diopter
+  name_pl: 'Moc optyczna (dioptrie): D = 1/f'
+  category: physics
+  tags:
+  - optics
+  forms:
+    D: 1/f
+  variables:
+    D:
+      quantity: value
+      unit: '1'
+    f:
+      quantity: length
+      unit: m
+  tests:
+  - solve: D
+    input:
+      f: 0.5
+    expect:
+      D: 2
+  tier: specialist
+  kind: calculator
+- id: physics.acoustics.db_power
+  name_pl: 'Poziom dB (moc): L = 10 log10(P/P0)'
+  category: physics
+  tags:
+  - acoustics
+  forms:
+    L: 10*log10(P/P0)
+  variables:
+    L:
+      quantity: value
+      unit: '1'
+    P:
+      quantity: value
+      unit: '1'
+    P0:
+      quantity: value
+      unit: '1'
+  tests:
+  - solve: L
+    input:
+      P: 100
+      P0: 1
+    expect:
+      L: 20
+  tier: specialist
+  kind: calculator
+- id: physics.acoustics.db_voltage
+  name_pl: 'Poziom dB (napięcie): L = 20 log10(V/V0)'
+  category: physics
+  tags:
+  - acoustics
+  forms:
+    L: 20*log10(V/V0)
+  variables:
+    L:
+      quantity: value
+      unit: '1'
+    V:
+      quantity: value
+      unit: '1'
+    V0:
+      quantity: value
+      unit: '1'
+  tests:
+  - solve: L
+    input:
+      V: 10
+      V0: 1
+    expect:
+      L: 20
+  tier: specialist
+  kind: calculator
+- id: physics.materials.resistance_resistivity
+  name_pl: 'Opór z oporności właściwej: R = rho L / A'
+  category: physics
+  tags:
+  - materials
+  forms:
+    R: rho*L/A
+  variables:
+    R:
+      quantity: resistance
+      unit: Ohm
+    rho:
+      quantity: value
+      unit: '1'
+    L:
+      quantity: length
+      unit: m
+    A:
+      quantity: area
+      unit: m^2
+  tests:
+  - solve: R
+    input:
+      rho: 1.7e-08
+      L: 10
+      A: 1.0e-06
+    expect:
+      R: 0.17
+    tolerance: 1.0e-18
+  tier: specialist
+  kind: calculator
+- id: physics.materials.conductivity
+  name_pl: 'Przewodność: sigma = 1/rho'
+  category: physics
+  tags:
+  - materials
+  forms:
+    sigma: 1/rho
+  variables:
+    sigma:
+      quantity: value
+      unit: '1'
+    rho:
+      quantity: value
+      unit: '1'
+  tests:
+  - solve: sigma
+    input:
+      rho: 2
+    expect:
+      sigma: 0.5
+  tier: specialist
+  kind: calculator
+- id: physics.electric.parallel_plate_capacitor
+  name_pl: 'Kondensator płaski: C = eps A / d'
+  category: physics
+  tags:
+  - electric
+  forms:
+    C: eps*A/d
+  variables:
+    C:
+      quantity: capacitance
+      unit: F
+    eps:
+      quantity: value
+      unit: '1'
+    A:
+      quantity: area
+      unit: m^2
+    d:
+      quantity: length
+      unit: m
+  tests:
+  - solve: C
+    input:
+      eps: 8.8541878128e-12
+      A: 0.0001
+      d: 0.001
+    expect:
+      C: 8.854187812800001e-13
+    tolerance: 1.0e-18
+  tier: specialist
+  kind: calculator
+- id: physics.electric.eps0
+  name_pl: Przenikalność elektryczna próżni eps0
+  category: physics
+  tags:
+  - electric
+  forms:
+    eps0: eps0
+  variables:
+    eps0:
+      quantity: value
+      unit: '1'
+      const: true
+      value: 8.8541878128e-12
+  tests:
+  - solve: eps0
+    input: {}
+    expect:
+      eps0: 8.8541878128e-12
+    tolerance: 1.0e-20
+  tier: specialist
+  kind: calculator
+- id: physics.mechanics.pressure_depth
+  name_pl: 'Ciśnienie całkowite na głębokości: p = p0 + rho g h'
+  category: physics
+  tags:
+  - mechanics
+  forms:
+    p: p0 + rho*g*h
+  variables:
+    p:
+      quantity: pressure
+      unit: Pa
+    p0:
+      quantity: pressure
+      unit: Pa
+    rho:
+      quantity: density
+      unit: '1'
+    g:
+      quantity: acceleration
+      unit: m/s^2
+      const: true
+      value: 9.80665
+    h:
+      quantity: length
+      unit: m
+  tests:
+  - solve: p
+    input:
+      p0: 101325
+      rho: 1000
+      g: 9.80665
+      h: 2
+    expect:
+      p: 120938.3
+    tolerance: 1.0e-06
+  tier: specialist
+  kind: calculator
+- id: physics.thermo.carnot_efficiency
+  name_pl: 'Sprawność Carnota: eta = 1 - Tc/Th'
+  category: physics
+  tags:
+  - thermo
+  forms:
+    eta: 1 - Tc/Th
+  variables:
+    eta:
+      quantity: value
+      unit: '1'
+    Tc:
+      quantity: temperature
+      unit: K
+    Th:
+      quantity: temperature
+      unit: K
+  tests:
+  - solve: eta
+    input:
+      Tc: 300
+      Th: 600
+    expect:
+      eta: 0.5
+  tier: specialist
+  kind: calculator
+- id: physics.mechanics.power_force_velocity
+  name_pl: 'Moc mechaniczna: P = F v'
+  category: physics
+  tags:
+  - mechanics
+  forms:
+    P: F*v
+  variables:
+    P:
+      quantity: power
+      unit: W
+    F:
+      quantity: force
+      unit: N
+    v:
+      quantity: velocity
+      unit: m/s
+  tests:
+  - solve: P
+    input:
+      F: 10
+      v: 3
+    expect:
+      P: 30
+  tier: specialist
+  kind: calculator
+- id: physics.rotation.power_torque
+  name_pl: 'Moc w ruchu obrotowym: P = tau omega'
+  category: physics
+  tags:
+  - rotation
+  forms:
+    P: tau*omega
+  variables:
+    P:
+      quantity: power
+      unit: W
+    tau:
+      quantity: torque
+      unit: '1'
+    omega:
+      quantity: angular_velocity
+      unit: '1'
+  tests:
+  - solve: P
+    input:
+      tau: 5
+      omega: 2
+    expect:
+      P: 10
+  tier: specialist
+  kind: calculator
+- id: physics.fluids.buoyant_force
+  name_pl: 'Siła wyporu: Fb = rho g V'
+  category: physics
+  tags:
+  - fluids
+  forms:
+    Fb: rho*g*V
+  variables:
+    Fb:
+      quantity: force
+      unit: N
+    rho:
+      quantity: density
+      unit: '1'
+    g:
+      quantity: acceleration
+      unit: m/s^2
+      const: true
+      value: 9.80665
+    V:
+      quantity: volume
+      unit: m^3
+  tests:
+  - solve: Fb
+    input:
+      rho: 1000
+      g: 9.80665
+      V: 0.01
+    expect:
+      Fb: 98.0665
+    tolerance: 1.0e-12
+  tier: specialist
+  kind: calculator
+- id: physics.waves.frequency_from_period
+  name_pl: 'Częstotliwość: f = 1/T'
+  category: physics
+  tags:
+  - waves
+  forms:
+    f: 1/T
+  variables:
+    f:
+      quantity: frequency
+      unit: Hz
+    T:
+      quantity: time
+      unit: s
+  tests:
+  - solve: f
+    input:
+      T: 0.2
+    expect:
+      f: 5
+  tier: specialist
+  kind: calculator
+- id: physics.optics.f_number
+  name_pl: 'Liczba przysłony: N = f/D'
+  category: physics
+  tags:
+  - optics
+  forms:
+    N: f/D
+  variables:
+    N:
+      quantity: value
+      unit: '1'
+    f:
+      quantity: length
+      unit: m
+    D:
+      quantity: length
+      unit: m
+  tests:
+  - solve: N
+    input:
+      f: 0.05
+      D: 0.025
+    expect:
+      N: 2
+  tier: specialist
+  kind: calculator
+- id: physics.mechanics.average_acceleration
+  name_pl: 'Średnie przyspieszenie: a = dv/dt'
+  category: physics
+  tags:
+  - mechanics
+  forms:
+    a: dv/dt
+  variables:
+    a:
+      quantity: acceleration
+      unit: m/s^2
+    dv:
+      quantity: velocity
+      unit: m/s
+    dt:
+      quantity: time
+      unit: s
+  tests:
+  - solve: a
+    input:
+      dv: 10
+      dt: 2
+    expect:
+      a: 5
+  tier: specialist
+  kind: calculator
+- id: physics.mechanics.mechanical_advantage
+  name_pl: 'Przewaga mechaniczna: MA = F_out/F_in'
+  category: physics
+  tags:
+  - mechanics
+  forms:
+    MA: Fout/Fin
+  variables:
+    MA:
+      quantity: value
+      unit: '1'
+    Fout:
+      quantity: force
+      unit: N
+    Fin:
+      quantity: force
+      unit: N
+  tests:
+  - solve: MA
+    input:
+      Fout: 200
+      Fin: 50
+    expect:
+      MA: 4
+  tier: specialist
+  kind: calculator
